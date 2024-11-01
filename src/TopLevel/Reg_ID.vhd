@@ -25,12 +25,12 @@ entity Reg_ID is
         i_PCNextID	  : in std_logic_vector(31 downto 0);  --PC +4
         i_ReadData1ID       : in std_logic_vector(63 downto 32);   	--Read data 1
 	i_ReadData2ID       : in std_logic_vector(95 downto 64); 		--Read Data 2
-	i_SignExtendID      : in std_logic_vector(111 downto 96); 	--instr[15-0]>sign extend- immvalue
-	i_RtID	          : in std_logic_vector(116 downto 112); 	--instr[20-16] -Rt
-	i_RdID              : in std_logic_vector(121 downto 117); 	--instr[15-11] -Rd
+	i_SignExtendID      : in std_logic_vector(127 downto 96); 	--instr[15-0]>sign extend- immvalue
+	i_RtID	          : in std_logic_vector(132 downto 128); 	--instr[20-16] -Rt
+	i_RdID              : in std_logic_vector(137 downto 133); 	--instr[15-11] -Rd
 --Control Signals
-	i_ALUOPID	   : in std_logic_vector(125 downto 122);
-	i_ControlID        : in std_logic_vector(131 downto 126);  
+	i_ALUOPID	   : in std_logic_vector(141 downto 138);
+	i_ControlID        : in std_logic_vector(149 downto 142);  
 	
 
 --DataPath OUTPUT
@@ -38,12 +38,12 @@ entity Reg_ID is
         o_PCNextID	  : out std_logic_vector(31 downto 0);  	--PC +4
         o_ReadData1ID       : out std_logic_vector(63 downto 32);   	--Read data 1
 	o_ReadData2ID       : out std_logic_vector(95 downto 64); 	--Read Data 2
-	o_SignExtendID      : out std_logic_vector(111 downto 96); 	--instr[15-0]>sign extend- immvalue
-	o_RtID	          : out std_logic_vector(116 downto 112); 	--instr[20-16] -Rt
-	o_RdID              : out std_logic_vector(121 downto 117); 	--instr[15-11] -Rd
+	o_SignExtendID      : out std_logic_vector(127 downto 96); 	--instr[15-0]>sign extend- immvalue
+	o_RtID	          : out std_logic_vector(132 downto 128); 	--instr[20-16] -Rt
+	o_RdID              : out std_logic_vector(137 downto 133); 	--instr[15-11] -Rd
 --Control Signals
-	o_ALUOPID	   : out std_logic_vector(125 downto 122);
-	o_ControlID        : out std_logic_vector(131 downto 126));  
+	o_ALUOPID	   : out std_logic_vector(141 downto 138);
+	o_ControlID        : out std_logic_vector(149 downto 142));  
 
 end Reg_ID;
 
@@ -86,7 +86,7 @@ begin
               o_Q        => o_ReadData2ID(i)); 
   end generate RegGenReadData2ID; 
 
- RegGenSignExtendID: for i in 96 to 111 generate
+ RegGenSignExtendID: for i in 96 to 127 generate
     RegSignExtendID: dffg port map(
               i_CLK      => i_CLK,     
               i_RST      => i_RST,  
@@ -95,7 +95,7 @@ begin
               o_Q        => o_SignExtendID(i)); 
   end generate RegGenSignExtendID;
 
- RegGenRtID: for i in 112 to 116 generate
+ RegGenRtID: for i in 128 to 132 generate
     RegRtIDg: dffg port map(
               i_CLK      => i_CLK,     
               i_RST      => i_RST,  
@@ -104,7 +104,7 @@ begin
               o_Q        => o_RtID(i)); 
   end generate RegGenRtID;
 
- RegGenRdID: for i in 117 to 121 generate
+ RegGenRdID: for i in 133 to 137 generate
     RegRdIDg: dffg port map(
               i_CLK      => i_CLK,     
               i_RST      => i_RST,  
@@ -115,7 +115,7 @@ begin
 
 -----------------------------------------------------------------------------------------------------------------------------------------
 --control
- RegGenALUOPID: for i in 122 to 125 generate
+ RegGenALUOPID: for i in 138 to 141 generate
     RegALUOPID: dffg port map(
               i_CLK      => i_CLK,     
               i_RST      => i_RST,  
@@ -124,7 +124,7 @@ begin
               o_Q        => o_ALUOPID(i)); 
   end generate RegGenALUOPID;
 
- RegGenControlID: for i in 126 to 131 generate
+ RegGenControlID: for i in 142 to 149 generate
     RegControlID: dffg port map(
               i_CLK      => i_CLK,     
               i_RST      => i_RST,  
