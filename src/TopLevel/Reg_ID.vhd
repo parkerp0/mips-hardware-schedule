@@ -28,9 +28,10 @@ entity Reg_ID is
 	i_SignExtendID      : in std_logic_vector(127 downto 96); 	--instr[15-0]>sign extend- immvalue
 	i_RtID	          : in std_logic_vector(132 downto 128); 	--instr[20-16] -Rt
 	i_RdID              : in std_logic_vector(137 downto 133); 	--instr[15-11] -Rd
+  i_RegJumpTarget : in std_logic_vector(25 downto 0);
 --Control Signals
 	i_ALUOPID	   : in std_logic_vector(141 downto 138);
-	i_ControlID        : in std_logic_vector(149 downto 142);  
+	i_ControlID        : in std_logic_vector(152 downto 142);  
 	
 
 --DataPath OUTPUT
@@ -41,9 +42,10 @@ entity Reg_ID is
 	o_SignExtendID      : out std_logic_vector(127 downto 96); 	--instr[15-0]>sign extend- immvalue
 	o_RtID	          : out std_logic_vector(132 downto 128); 	--instr[20-16] -Rt
 	o_RdID              : out std_logic_vector(137 downto 133); 	--instr[15-11] -Rd
+  o_RegJumpTarget : out std_logic_vector(25 downto 0);
 --Control Signals
 	o_ALUOPID	   : out std_logic_vector(141 downto 138);
-	o_ControlID        : out std_logic_vector(149 downto 142));  
+	o_ControlID        : out std_logic_vector(152 downto 142));  
 
 end Reg_ID;
 
@@ -113,6 +115,15 @@ begin
               o_Q        => o_RdID(i)); 
   end generate RegGenRdID;
 
+  RegGenjumpID: for i in 0 to 25 generate --jump address
+    RegJumpTarget: dffg port map(
+              i_CLK      => i_CLK,     
+              i_RST      => i_RST,  
+              i_WE       => i_WE,  
+	          i_D	 => i_regJumpTarget(i),
+              o_Q        => o_regJumpTarget(i)); 
+  end generate RegGenjumpID;
+
 -----------------------------------------------------------------------------------------------------------------------------------------
 --control
  RegGenALUOPID: for i in 138 to 141 generate
@@ -124,7 +135,7 @@ begin
               o_Q        => o_ALUOPID(i)); 
   end generate RegGenALUOPID;
 
- RegGenControlID: for i in 142 to 149 generate
+ RegGenControlID: for i in 142 to 152 generate
     RegControlID: dffg port map(
               i_CLK      => i_CLK,     
               i_RST      => i_RST,  

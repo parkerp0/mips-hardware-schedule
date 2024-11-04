@@ -23,17 +23,17 @@ entity Reg_EX is
        i_RST        : in std_logic;                          -- Reset input
        i_WE         : in std_logic;                          -- Write enable input
 
-	i_BranchTargetEX	  : in std_logic_vector(31 downto 0);  --Brench target
+       i_PCpassEX	  : in std_logic_vector(31 downto 0);  --Brench target
         i_AluOutEX      : in std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt
 	i_ReadData2EX       : in std_logic_vector(95 downto 64);	--Read data 2 EXfrom ID
 	i_WriteRegEX       : in std_logic_vector(100 downto 96);	--Write Reg
-	i_ControlBusEX       : in std_logic_vector(105 downto 101);	--All std logic in a bus 
+	i_ControlBusEX       : in std_logic_vector(111 downto 101);	--All std logic in a bus 
 
-	o_BranchTargetEX	  : out std_logic_vector(31 downto 0);  --Brench target
+	o_PCpassEX	  : out std_logic_vector(31 downto 0);  --Brench target
         o_AluOutEX      : out std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt
 	o_ReadData2EX       : out std_logic_vector(95 downto 64);	--Read data 2 EXfrom ID
 	o_WriteRegEX       : out std_logic_vector(100 downto 96);	--Write Reg
-	o_ControlBusEX       : out std_logic_vector(105 downto 101));	--All std logic in a bus 
+	o_ControlBusEX       : out std_logic_vector(111 downto 101));	--All std logic in a bus 
 
 end Reg_EX;
 
@@ -54,8 +54,8 @@ begin
               i_CLK      => i_CLK,     
               i_RST      => i_RST,  
               i_WE       => i_WE,  
-	      i_D	 => i_BranchTargetEX(i),
-              o_Q        => o_BranchTargetEX(i)); 
+	      i_D	 => i_PCpassEX(i),
+              o_Q        => o_PCpassEX(i)); 
   end generate RegGenBranchTargetEX;
 
  RegGenAluOutEX: for i in 32 to 63 generate
@@ -85,7 +85,7 @@ begin
               o_Q        => o_WriteRegEX(i)); 
   end generate RegGenWriteRegEX;
 
- RegGenControlBusEX: for i in 101 to 105 generate
+ RegGenControlBusEX: for i in 101 to 111 generate
     RegControlBusEX: dffg port map(
               i_CLK      => i_CLK,     
               i_RST      => i_RST,  
