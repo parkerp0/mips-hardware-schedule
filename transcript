@@ -1,0 +1,941 @@
+# //  Questa Sim-64
+# //  Version 2024.2 linux_x86_64 May 20 2024
+# //
+# // Unpublished work. Copyright 2024 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+cd /home/parkerp0/Documents/mipsPipeline
+# Modified modelsim.ini
+vlib work
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/adderSub_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:01 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/adderSub_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity adderSub_N
+# -- Compiling architecture structural of adderSub_N
+# End time: 12:08:01 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/ALU.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:01 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/ALU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ALU
+# -- Compiling architecture Struct of ALU
+# End time: 12:08:01 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/ALUControl.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:01 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/ALUControl.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity ALUControl
+# -- Compiling architecture Behave of ALUControl
+# End time: 12:08:01 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/andg2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:01 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/andg2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity andg2
+# -- Compiling architecture dataflow of andg2
+# End time: 12:08:01 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/barrelShifter1.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:01 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/barrelShifter1.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity barrelShifter1
+# -- Compiling architecture structural of barrelShifter1
+# End time: 12:08:01 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/barrelShifter.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:01 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/barrelShifter.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity barrelShifter
+# -- Compiling architecture structural of barrelShifter
+# End time: 12:08:01 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/invg.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:01 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/invg.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity invg
+# -- Compiling architecture dataflow of invg
+# End time: 12:08:02 on Nov 04,2024, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/xorg2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:02 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/xorg2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity xorg2
+# -- Compiling architecture dataflow of xorg2
+# End time: 12:08:02 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/PartialFullAdder.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:02 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/PartialFullAdder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity PartialFullAdder
+# -- Compiling architecture behavior of PartialFullAdder
+# End time: 12:08:02 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/org2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:02 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/org2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity org2
+# -- Compiling architecture dataflow of org2
+# End time: 12:08:02 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/mux2t1.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:02 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/mux2t1.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity mux2t1
+# -- Compiling architecture structure of mux2t1
+# End time: 12:08:02 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/andg2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:11 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/andg2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/andg2.vhd(23): (vcom-1615) Existing entity 'andg2' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/andg2.vhd(23) will be overwritten.
+# -- Compiling entity andg2
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/andg2.vhd(31): (vcom-1615) Existing architecture 'andg2(dataflow)' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/andg2.vhd(31) will be overwritten.
+# -- Compiling architecture dataflow of andg2
+# End time: 12:08:11 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/andg2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:15 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/andg2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity andg2
+# -- Compiling architecture dataflow of andg2
+# End time: 12:08:15 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/invg.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:15 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/invg.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/invg.vhd(23): (vcom-1615) Existing entity 'invg' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/invg.vhd(23) will be overwritten.
+# -- Compiling entity invg
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/invg.vhd(30): (vcom-1615) Existing architecture 'invg(dataflow)' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/invg.vhd(30) will be overwritten.
+# -- Compiling architecture dataflow of invg
+# End time: 12:08:15 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/barrelShifter.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:15 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/barrelShifter.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/barrelShifter.vhd(19): (vcom-1615) Existing entity 'barrelShifter' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/barrelShifter.vhd(19) will be overwritten.
+# -- Compiling entity barrelShifter
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/barrelShifter.vhd(28): (vcom-1615) Existing architecture 'barrelShifter(structural)' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/barrelShifter.vhd(28) will be overwritten.
+# -- Compiling architecture structural of barrelShifter
+# End time: 12:08:15 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/mux2t1.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:15 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/mux2t1.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/mux2t1.vhd(21): (vcom-1615) Existing entity 'mux2t1' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/mux2t1.vhd(21) will be overwritten.
+# -- Compiling entity mux2t1
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/mux2t1.vhd(26): (vcom-1615) Existing architecture 'mux2t1(structure)' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/mux2t1.vhd(26) will be overwritten.
+# -- Compiling architecture structure of mux2t1
+# End time: 12:08:15 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/xorg2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:15 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/xorg2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/xorg2.vhd(23): (vcom-1615) Existing entity 'xorg2' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/xorg2.vhd(23) will be overwritten.
+# -- Compiling entity xorg2
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/xorg2.vhd(31): (vcom-1615) Existing architecture 'xorg2(dataflow)' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/xorg2.vhd(31) will be overwritten.
+# -- Compiling architecture dataflow of xorg2
+# End time: 12:08:15 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/org2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:15 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/org2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/org2.vhd(23): (vcom-1615) Existing entity 'org2' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/org2.vhd(23) will be overwritten.
+# -- Compiling entity org2
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/BarrelShifter/org2.vhd(31): (vcom-1615) Existing architecture 'org2(dataflow)' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/ALUandALUControl/org2.vhd(31) will be overwritten.
+# -- Compiling architecture dataflow of org2
+# End time: 12:08:15 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/controlUnit/2to1mux.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:26 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/controlUnit/2to1mux.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity mux2to1
+# -- Compiling architecture structural of mux2to1
+# End time: 12:08:26 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/controlUnit/mux2t1_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:26 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/controlUnit/mux2t1_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity mux2t1_N
+# -- Compiling architecture structural of mux2t1_N
+# End time: 12:08:26 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/controlUnit/controlUnit.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:26 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/controlUnit/controlUnit.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity controlUnit
+# -- Compiling architecture mixed of controlUnit
+# End time: 12:08:26 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/Extenders/extenders.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:32 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/Extenders/extenders.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity extenders
+# -- Compiling architecture behavioral of extenders
+# End time: 12:08:32 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/adder1b.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:48 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/adder1b.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity adder1b
+# -- Compiling architecture dataflow of adder1b
+# End time: 12:08:48 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/2to1mux.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:48 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/2to1mux.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/2to1mux.vhd(5): (vcom-1615) Existing entity 'mux2to1' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/controlUnit/2to1mux.vhd(5) will be overwritten.
+# -- Compiling entity mux2to1
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/2to1mux.vhd(13): (vcom-1615) Existing architecture 'mux2to1(structural)' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/controlUnit/2to1mux.vhd(13) will be overwritten.
+# -- Compiling architecture structural of mux2to1
+# End time: 12:08:48 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/dffg.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:48 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/dffg.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity dffg
+# -- Compiling architecture mixed of dffg
+# End time: 12:08:48 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/adder_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:48 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/adder_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity adder_N
+# -- Compiling architecture structural of adder_N
+# End time: 12:08:48 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/dffg2.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:48 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/dffg2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity dffg2
+# -- Compiling architecture mixed of dffg2
+# End time: 12:08:49 on Nov 04,2024, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:49 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 12:08:49 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/reg_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:49 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/reg_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity reg_N
+# -- Compiling architecture structural of reg_N
+# End time: 12:08:49 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/mux2t1_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:49 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/mux2t1_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/mux2t1_N.vhd(21): (vcom-1615) Existing entity 'mux2t1_N' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/controlUnit/mux2t1_N.vhd(21) will be overwritten.
+# -- Compiling entity mux2t1_N
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/mux2t1_N.vhd(30): (vcom-1615) Existing architecture 'mux2t1_N(structural)' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/controlUnit/mux2t1_N.vhd(30) will be overwritten.
+# -- Compiling architecture structural of mux2t1_N
+# End time: 12:08:49 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/decoder5t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:57 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/decoder5t32.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity decoder5t32
+# -- Compiling architecture behavioral of decoder5t32
+# End time: 12:08:57 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/dffg.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:57 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/dffg.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/dffg.vhd(23): (vcom-1615) Existing entity 'dffg' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/dffg.vhd(23) will be overwritten.
+# -- Compiling entity dffg
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/dffg.vhd(33): (vcom-1615) Existing architecture 'dffg(mixed)' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/dffg.vhd(33) will be overwritten.
+# -- Compiling architecture mixed of dffg
+# End time: 12:08:57 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/G_N_registers.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:57 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/G_N_registers.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity G_N_registers
+# -- Compiling architecture structural of G_N_registers
+# End time: 12:08:57 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/mux8t1.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:57 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/mux8t1.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity mux8t1
+# -- Compiling architecture structure of mux8t1
+# End time: 12:08:58 on Nov 04,2024, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/mux32t1.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:58 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/mux32t1.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity mux32t1
+# -- Compiling architecture dataflow of mux32t1
+# End time: 12:08:58 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/org4.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:58 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/org4.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity org4
+# -- Compiling architecture structure of org4
+# End time: 12:08:58 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/regfile.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:58 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/regfile.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity regfile
+# -- Compiling architecture mixed of regfile
+# End time: 12:08:58 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/register_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:08:58 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/RegFile/register_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity register_N
+# -- Compiling architecture structural of register_N
+# End time: 12:08:58 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/decoder5t32.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/decoder5t32.vhd 
+# ** Error: (vcom-7) Failed to open design unit file "/home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/decoder5t32.vhd" in read mode.
+# No such file or directory. (errno = ENOENT)
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/dffg.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/dffg.vhd 
+# ** Error: (vcom-7) Failed to open design unit file "/home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/dffg.vhd" in read mode.
+# No such file or directory. (errno = ENOENT)
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/G_N_registers.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/G_N_registers.vhd 
+# ** Error: (vcom-7) Failed to open design unit file "/home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/G_N_registers.vhd" in read mode.
+# No such file or directory. (errno = ENOENT)
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/mux8t1.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/mux8t1.vhd 
+# ** Error: (vcom-7) Failed to open design unit file "/home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/mux8t1.vhd" in read mode.
+# No such file or directory. (errno = ENOENT)
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/mux32t1.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/mux32t1.vhd 
+# ** Error: (vcom-7) Failed to open design unit file "/home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/mux32t1.vhd" in read mode.
+# No such file or directory. (errno = ENOENT)
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/org4.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/org4.vhd 
+# ** Error: (vcom-7) Failed to open design unit file "/home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/org4.vhd" in read mode.
+# No such file or directory. (errno = ENOENT)
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/regfile.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/regfile.vhd 
+# ** Error: (vcom-7) Failed to open design unit file "/home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/regfile.vhd" in read mode.
+# No such file or directory. (errno = ENOENT)
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/register_N.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/register_N.vhd 
+# ** Error: (vcom-7) Failed to open design unit file "/home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/register_N.vhd" in read mode.
+# No such file or directory. (errno = ENOENT)
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/mem.vhd(8): (vcom-1615) Existing entity 'mem' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/mem.vhd(8) will be overwritten.
+# -- Compiling entity mem
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/mem.vhd(27): (vcom-1615) Existing architecture 'mem(rtl)' at /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/library/fetchLogic/mem.vhd(27) will be overwritten.
+# -- Compiling architecture rtl of mem
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Error: (vcom-11) Could not find work.mips_types.
+# ** Error (suppressible): /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(22): (vcom-1195) Cannot find expanded name "work.MIPS_types".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(22): Unknown expanded name.
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(24): VHDL Compiler exiting
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 3, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_EX.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_EX.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_EX
+# -- Compiling architecture structural of Reg_EX
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_IF.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_IF.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_IF
+# -- Compiling architecture structural of Reg_IF
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_ID
+# -- Compiling architecture structural of Reg_ID
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(118): Symbol "RegGenRdID" has already been declared in this region.
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(118): (vcom-1246) Range 25 to 0 is null.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(124): Cannot assign to object "o_RegJumpTarget" of mode IN.
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(138): (vcom-1246) Range 152 to 142 is null.
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(147): VHDL Compiler exiting
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 2, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_MEM
+# -- Compiling architecture structural of Reg_MEM
+# End time: 12:09:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:20 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_MEM
+# -- Compiling architecture structural of Reg_MEM
+# End time: 12:09:20 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_IF.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:29 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_IF.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_IF
+# -- Compiling architecture structural of Reg_IF
+# End time: 12:09:29 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:09:32 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_ID
+# -- Compiling architecture structural of Reg_ID
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(118): Symbol "RegGenRdID" has already been declared in this region.
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(118): (vcom-1246) Range 25 to 0 is null.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(124): Cannot assign to object "o_RegJumpTarget" of mode IN.
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(138): (vcom-1246) Range 152 to 142 is null.
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(147): VHDL Compiler exiting
+# End time: 12:09:32 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 2, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:10:16 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_ID
+# -- Compiling architecture structural of Reg_ID
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(118): (vcom-1246) Range 25 to 0 is null.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(124): Cannot assign to object "o_RegJumpTarget" of mode IN.
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(138): (vcom-1246) Range 152 to 142 is null.
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(147): VHDL Compiler exiting
+# End time: 12:10:16 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:10:58 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_ID
+# -- Compiling architecture structural of Reg_ID
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(118): (vcom-1246) Range 25 to 0 is null.
+# ** Warning: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd(138): (vcom-1246) Range 152 to 142 is null.
+# End time: 12:10:58 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:11:57 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_ID
+# -- Compiling architecture structural of Reg_ID
+# End time: 12:11:57 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_EX.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:11:58 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_EX.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_EX
+# -- Compiling architecture structural of Reg_EX
+# End time: 12:11:58 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/mem.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:12:00 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/mem.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity mem
+# -- Compiling architecture rtl of mem
+# End time: 12:12:00 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:12:01 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Error: (vcom-11) Could not find work.mips_types.
+# ** Error (suppressible): /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(22): (vcom-1195) Cannot find expanded name "work.MIPS_types".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(22): Unknown expanded name.
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(24): VHDL Compiler exiting
+# End time: 12:12:01 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 3, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/MIPS_types.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:12:09 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/MIPS_types.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling package MIPS_types
+# -- Compiling package body MIPS_types
+# -- Loading package MIPS_types
+# End time: 12:12:09 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:12:11 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MIPS_types
+# -- Compiling entity MIPS_Processor
+# -- Compiling architecture structure of MIPS_Processor
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(313): (vcom-1136) Unknown identifier "s_incOut".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(315): Signal "s_PCin_IF" is type ieee.std_logic_1164.STD_LOGIC; expecting type ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(319): Signal "s_PCin_IF" is type ieee.std_logic_1164.STD_LOGIC; expecting type ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(331): Signal "s_incOut_IF" is type ieee.std_logic_1164.STD_LOGIC; expecting type ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(373): Signal "s_incOut_IF" is type ieee.std_logic_1164.STD_LOGIC; expecting type ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(458): (vcom-1136) Unknown identifier "s_externID".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(458): (vcom-1590) Bad expression in actual part of association element 'iB'.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(461): (vcom-1136) Unknown identifier "s_branchOut".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(458): Infix expression is type (error); expecting type ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(473): (vcom-1136) Unknown identifier "s_branchOut".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(530): (vcom-1484) Unknown formal identifier "i_PCpassEX".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(535): (vcom-1484) Unknown formal identifier "o_PCpassEX".
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(539): VHDL Compiler exiting
+# End time: 12:12:11 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 12, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:14:28 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MIPS_types
+# -- Compiling entity MIPS_Processor
+# -- Compiling architecture structure of MIPS_Processor
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(313): Signal "s_incOut_IF" is type ieee.std_logic_1164.STD_LOGIC; expecting type ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(315): Signal "s_PCin_IF" is type ieee.std_logic_1164.STD_LOGIC; expecting type ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(319): Signal "s_PCin_IF" is type ieee.std_logic_1164.STD_LOGIC; expecting type ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(331): Signal "s_incOut_IF" is type ieee.std_logic_1164.STD_LOGIC; expecting type ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(373): Signal "s_incOut_IF" is type ieee.std_logic_1164.STD_LOGIC; expecting type ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(458): (vcom-1136) Unknown identifier "s_externID".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(458): (vcom-1590) Bad expression in actual part of association element 'iB'.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(461): (vcom-1136) Unknown identifier "s_branchOut".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(458): Infix expression is type (error); expecting type ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(473): (vcom-1136) Unknown identifier "s_branchOut".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(530): (vcom-1484) Unknown formal identifier "i_PCpassEX".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(535): (vcom-1484) Unknown formal identifier "o_PCpassEX".
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(539): VHDL Compiler exiting
+# End time: 12:14:28 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 12, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:15:47 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MIPS_types
+# -- Compiling entity MIPS_Processor
+# -- Compiling architecture structure of MIPS_Processor
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(458): (vcom-1136) Unknown identifier "s_externID".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(458): (vcom-1590) Bad expression in actual part of association element 'iB'.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(461): (vcom-1136) Unknown identifier "s_branchOut".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(458): Infix expression is type (error); expecting type ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(473): (vcom-1136) Unknown identifier "s_branchOut".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(530): (vcom-1484) Unknown formal identifier "i_PCpassEX".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(535): (vcom-1484) Unknown formal identifier "o_PCpassEX".
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(539): VHDL Compiler exiting
+# End time: 12:15:47 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 7, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:17:21 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MIPS_types
+# -- Compiling entity MIPS_Processor
+# -- Compiling architecture structure of MIPS_Processor
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(530): (vcom-1484) Unknown formal identifier "i_PCpassEX".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(535): (vcom-1484) Unknown formal identifier "o_PCpassEX".
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(539): VHDL Compiler exiting
+# End time: 12:17:21 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 2, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:18:47 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MIPS_types
+# -- Compiling entity MIPS_Processor
+# -- Compiling architecture structure of MIPS_Processor
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(566): (vcom-1484) Unknown formal identifier "i_WBAlt".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(570): (vcom-1484) Unknown formal identifier "o_WBAlt".
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(572): VHDL Compiler exiting
+# End time: 12:18:47 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 2, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:20:13 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_MEM
+# -- Compiling architecture structural of Reg_MEM
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd(64): (vcom-1136) Unknown identifier "i_AluOutMEM".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd(65): (vcom-1136) Unknown identifier "o_AluOutMEM".
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd(64): Indexed name is type (error); expecting type ieee.std_logic_1164.STD_LOGIC.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd(65): (vcom-1454) Formal "o_Q" of mode OUT cannot be associated with an expression.
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd(87): VHDL Compiler exiting
+# End time: 12:20:13 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 4, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:20:28 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_MEM.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_MEM
+# -- Compiling architecture structural of Reg_MEM
+# End time: 12:20:28 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_IF.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:20:31 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_IF.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_IF
+# -- Compiling architecture structural of Reg_IF
+# End time: 12:20:31 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:20:38 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_ID.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_ID
+# -- Compiling architecture structural of Reg_ID
+# End time: 12:20:38 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_EX.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:20:40 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/Reg_EX.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg_EX
+# -- Compiling architecture structural of Reg_EX
+# End time: 12:20:40 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:20:43 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MIPS_types
+# -- Compiling entity MIPS_Processor
+# -- Compiling architecture structure of MIPS_Processor
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(421): (vcom-1152) Index value 5 is out of index range 1 downto 0 of ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error (suppressible): /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(534): (vcom-1272) Length of formal "i_ControlBusEX" is 5; length of actual is 11.
+# ** Error (suppressible): /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(539): (vcom-1272) Length of formal "o_ControlBusEX" is 5; length of actual is 11.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(578): (vcom-1152) Index value 10 is out of index range 1 downto 0 of ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Error: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(586): (vcom-1152) Index value 4 is out of index range 1 downto 0 of ieee.std_logic_1164.STD_LOGIC_VECTOR.
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(594): VHDL Compiler exiting
+# End time: 12:20:43 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 5, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:21:47 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MIPS_types
+# -- Compiling entity MIPS_Processor
+# -- Compiling architecture structure of MIPS_Processor
+# ** Error (suppressible): /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(534): (vcom-1272) Length of formal "i_ControlBusEX" is 5; length of actual is 11.
+# ** Error (suppressible): /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(539): (vcom-1272) Length of formal "o_ControlBusEX" is 5; length of actual is 11.
+# ** Error (suppressible): /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(572): (vcom-1272) Length of formal "o_ControlBusMEM" is 2; length of actual is 11.
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(594): VHDL Compiler exiting
+# End time: 12:21:47 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 3, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:23:08 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MIPS_types
+# -- Compiling entity MIPS_Processor
+# -- Compiling architecture structure of MIPS_Processor
+# ** Error (suppressible): /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(568): (vcom-1272) Length of formal "i_ControlBusMEM" is 11; length of actual is 2.
+# ** Note: /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd(594): VHDL Compiler exiting
+# End time: 12:23:08 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd
+# QuestaSim-64 vcom 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 12:24:20 on Nov 04,2024
+# vcom -reportprogress 300 -work work /home/parkerp0/Documents/mipsPipeline/proj/src/TopLevel/MIPS_Processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MIPS_types
+# -- Compiling entity MIPS_Processor
+# -- Compiling architecture structure of MIPS_Processor
+# End time: 12:24:20 on Nov 04,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Break key hit
