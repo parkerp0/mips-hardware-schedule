@@ -27,13 +27,13 @@ entity Reg_EX is
         i_AluOutEX      : in std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt
 	i_ReadData2EX       : in std_logic_vector(95 downto 64);	--Read data 2 EXfrom ID
 	i_WriteRegEX       : in std_logic_vector(100 downto 96);	--Write Reg
-	i_ControlBusEX       : in std_logic_vector(111 downto 101);	--All std logic in a bus 
+	i_ControlBusEX       : in std_logic_vector(112 downto 101);	--All std logic in a bus 
 
 	o_PCpassEX	  : out std_logic_vector(31 downto 0);  --Brench target
         o_AluOutEX      : out std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt
 	o_ReadData2EX       : out std_logic_vector(95 downto 64);	--Read data 2 EXfrom ID
 	o_WriteRegEX       : out std_logic_vector(100 downto 96);	--Write Reg
-	o_ControlBusEX       : out std_logic_vector(111 downto 101));	--All std logic in a bus 
+	o_ControlBusEX       : out std_logic_vector(112 downto 101));	--All std logic in a bus 
 
 end Reg_EX;
 
@@ -85,7 +85,7 @@ begin
               o_Q        => o_WriteRegEX(i)); 
   end generate RegGenWriteRegEX;
 
- RegGenControlBusEX: for i in 101 to 111 generate
+ RegGenControlBusEX: for i in 101 to 112 generate
     RegControlBusEX: dffg port map(
               i_CLK      => i_CLK,     
               i_RST      => i_RST,  

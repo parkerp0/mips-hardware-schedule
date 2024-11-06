@@ -26,12 +26,12 @@ entity Reg_MEM is
 	i_ReadDataMEM	  : in std_logic_vector(31 downto 0);  -- data out of mem (Read data) 
   i_WBAlt      : in std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt)
 	i_WriteRegMEM       : in std_logic_vector(68 downto 64);	--Write Reg from MEM
-	i_ControlBusMEM       : in std_logic_vector(79 downto 69);	--All std logic in a bus 
+	i_ControlBusMEM       : in std_logic_vector(80 downto 69);	--All std logic in a bus 
 
 	o_ReadDataMEM	  : out std_logic_vector(31 downto 0);  -- data out of mem (Read data) 
   o_WBAlt      : out std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt)
 	o_WriteRegMEM       : out std_logic_vector(68 downto 64);	--Write Reg
-	o_ControlBusMEM       : out std_logic_vector(79 downto 69));	--All std logic in a bus 
+	o_ControlBusMEM       : out std_logic_vector(80 downto 69));	--All std logic in a bus 
 
 end Reg_MEM;
 
@@ -75,7 +75,7 @@ begin
               o_Q        => o_WriteRegMEM(i)); 
   end generate RegGenWriteRegMEM;
 
- RegGenControlBusMEM: for i in 69 to 79 generate
+ RegGenControlBusMEM: for i in 69 to 80 generate
     RegControlBusMEM: dffg port map(
               i_CLK      => i_CLK,     
               i_RST      => i_RST,  

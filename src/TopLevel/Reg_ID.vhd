@@ -31,7 +31,7 @@ entity Reg_ID is
   i_RegJumpTarget : in std_logic_vector(25 downto 0);
 --Control Signals
 	i_ALUOPID	   : in std_logic_vector(141 downto 138);
-	i_ControlID        : in std_logic_vector(152 downto 142);  
+	i_ControlID        : in std_logic_vector(153 downto 142);  
 	
 
 --DataPath OUTPUT
@@ -45,7 +45,7 @@ entity Reg_ID is
   o_RegJumpTarget : out std_logic_vector(25 downto 0);
 --Control Signals
 	o_ALUOPID	   : out std_logic_vector(141 downto 138);
-	o_ControlID        : out std_logic_vector(152 downto 142));  
+	o_ControlID        : out std_logic_vector(153 downto 142));  
 
 end Reg_ID;
 
@@ -135,7 +135,7 @@ begin
               o_Q        => o_ALUOPID(i)); 
   end generate RegGenALUOPID;
 
- RegGenControlID: for i in 142 to 152 generate
+ RegGenControlID: for i in 142 to 153 generate
     RegControlID: dffg port map(
               i_CLK      => i_CLK,     
               i_RST      => i_RST,  

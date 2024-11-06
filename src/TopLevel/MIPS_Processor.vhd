@@ -178,7 +178,7 @@ component Reg_ID
 	i_regJumpTarget : in std_logic_vector(25 downto 0); --instr[25-0] for jump target building
 --Control Signals
 	i_ALUOPID	   : in std_logic_vector(141 downto 138);
-	i_ControlID        : in std_logic_vector(152 downto 142);  
+	i_ControlID        : in std_logic_vector(153 downto 142);  
 	
 
 --DataPath OUTPUT
@@ -192,7 +192,7 @@ component Reg_ID
 	o_regJumpTarget : out std_logic_vector(25 downto 0);
 --Control Signals
 	o_ALUOPID	   : out std_logic_vector(141 downto 138);
-	o_ControlID        : out std_logic_vector(152 downto 142));  
+	o_ControlID        : out std_logic_vector(153 downto 142));  
 
 	end component;
 
@@ -204,12 +204,12 @@ component Reg_EX
 		i_AluOutEX      : in std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt
 		i_ReadData2EX       : in std_logic_vector(95 downto 64);	--Read data 2 EXfrom ID
 		i_WriteRegEX       : in std_logic_vector(100 downto 96);	--Write Reg
-		i_ControlBusEX       : in std_logic_vector(111 downto 101);	--All std logic in a bus 
+		i_ControlBusEX       : in std_logic_vector(112 downto 101);	--All std logic in a bus 
 		o_PCpassEX	  : out std_logic_vector(31 downto 0);  --PC passthrough
 		o_AluOutEX      : out std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt
 		o_ReadData2EX       : out std_logic_vector(95 downto 64);	--Read data 2 EXfrom ID
 		o_WriteRegEX       : out std_logic_vector(100 downto 96);	--Write Reg
-		o_ControlBusEX       : out std_logic_vector(111 downto 101));	--All std logic in a bus 
+		o_ControlBusEX       : out std_logic_vector(112 downto 101));	--All std logic in a bus 
 	end component;
 
 component Reg_MEM
@@ -219,11 +219,11 @@ component Reg_MEM
 	i_ReadDataMEM	  : in std_logic_vector(31 downto 0);  -- data out of mem (Read data) 
 	i_WBAlt      : in std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt)
 	i_WriteRegMEM       : in std_logic_vector(68 downto 64);	--Write Reg from MEM
-	i_ControlBusMEM       : in std_logic_vector(79 downto 69);	--All std logic in a bus 
+	i_ControlBusMEM       : in std_logic_vector(80 downto 69);	--All std logic in a bus 
 	o_ReadDataMEM	  : out std_logic_vector(31 downto 0);  -- data out of mem (Read data) 
 	o_WBAlt      : out std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt)
 	o_WriteRegMEM       : out std_logic_vector(68 downto 64);	--Write Reg
-	o_ControlBusMEM       : out std_logic_vector(79 downto 69));	--All std logic in a bus 
+	o_ControlBusMEM       : out std_logic_vector(80 downto 69));	--All std logic in a bus 
 	end component;
 
   signal s_A  : std_logic_vector(N-1 downto 0);
@@ -256,13 +256,13 @@ component Reg_MEM
  
  --ID signals 
  signal s_ID_PCpassthrough : std_logic_vector(31 downto 0);
- signal s_ID_ConBus	: std_logic_VECTOR(10 downto 0);
+ signal s_ID_ConBus	: std_logic_VECTOR(11 downto 0);
  signal s_ID_inst	: std_logic_VECTOR(N-1 downto 0);
 
  --EX signals
  signal s_EX_A		: std_logic_VECTOR(N-1 downto 0);
  signal s_EX_B		: std_logic_VECTOR(N-1 downto 0);
- signal s_EX_conBus		: std_logic_VECTOR(10 downto 0);
+ signal s_EX_conBus		: std_logic_VECTOR(11 downto 0);
  signal s_EX_PCou : std_logic_vector(31 downto 0);
  signal s_EX_branchOut : std_logic_vector(31 downto 0);
  signal s_EX_jumpTarget : std_logic_vector(25 downto 0);
@@ -279,7 +279,7 @@ component Reg_MEM
  --MEM signals
  signal s_MEM_PCpass : std_logic_vector(31 downto 0);
  signal s_MEM_PCmux: std_logic_vector(31 downto 0);
- signal s_MEM_Contemp	: std_logic_VECTOR(10 downto 0);
+ signal s_MEM_Contemp	: std_logic_VECTOR(11 downto 0);
  signal s_MEM_B		: std_logic_VECTOR(N-1 downto 0);
  signal s_MEM_WrReg	: std_logic_VECTOR(4 downto 0);
  signal s_MEM_ALUOut	: std_logic_VECTOR(N-1 downto 0);
@@ -287,7 +287,7 @@ component Reg_MEM
 --WB signals
 signal s_WB_ReadData	: std_logic_VECTOR(N-1 downto 0);
 signal s_WB_ALUOutMEM	: std_logic_VECTOR(N-1 downto 0);
-signal s_WB_Con		: std_logic_VECTOR(10 downto 0);
+signal s_WB_Con		: std_logic_VECTOR(11 downto 0);
 signal s_WB_WrRegTemp	: std_logic_VECTOR(4 downto 0);
 
 begin
@@ -360,7 +360,7 @@ CU : controlUnit
         		 lui		=> s_lui,-- need to go to mux as cont compare 0 is shamt and 1 is lui fix shift 16 the number not the amount of bits "10000"
 			 extensionT	=> s_choose,
 	       		 branchInv	=> s_Inv,-- to xor gate with zero then and whit s_branch these got to branchSEl
-        		 HALT		=> s_Halt,
+        		 HALT		=> s_ID_ConBus(11),
              		 JAL		=> s_JAL,
        			 PCtoReg	=> s_PC2Reg);
 --controls
@@ -460,7 +460,7 @@ MuxRD : mux2t1_N
 
 MXLui : mux2t1_N
 		generic MAP(N=>5)
-		port MAP(i_S	=> s_ID_ConBus(6),
+		port MAP(i_S	=> s_EX_ConBus(6),
      		     i_D0	=> s_EX_exten(10 downto 6),
       		     i_D1	=> "10000",
       		     o_O	=> s_shamt);
@@ -558,7 +558,7 @@ muM: mux2t1_N port map (i_S          => s_WB_Con(4),--Mem2Reg
 
 		--				s_RegWr <= s_WB_CON(5);
 
-
+	s_Halt <= s_WB_Con(11);
 
 
  end structure;
