@@ -110,6 +110,14 @@ architecture structure of MIPS_Processor is
          o_1Out		: out std_logic_vector(N-1 downto 0);
          o_2Out 	: out std_logic_vector(N-1 downto 0));
   end component; 
+
+  component cHazard is
+    port(
+        i_ID_control: in std_logic;--if ID stage has a control signal in it
+        i_EX_control: in std_logic;--if EX stage has control signal in it
+        o_IF_stall: out std_logic;--route to and gate to stop updating PC
+        o_IF_flush: out std_logic);--flush the IF registers if the current 
+	end component;
 ------------------------------------------------------------------------------------
   component ALU
     port(i_A     : in std_logic_vector(31 downto 0);
@@ -248,18 +256,26 @@ component Reg_MEM
   signal s_JAL : std_logic;
   signal s_tempOVF: std_logic;
   
+--cHazard Avoidence signals
+	signal s_H_ID_control: std_logic; 
+	signal s_H_EX_control: std_logic;
+	signal s_H_IF_PCstall: std_logic;
 
  --IF signals
+ signal s_IF_flush : std_logic;
  signal s_IF_PCin : std_logic_vector(31 downto 0);
  signal s_IF_incOut : std_logic_vector(31 downto 0);
  constant offset : std_logic_vector := x"00000004"; -- constant add offset for inc adder
- 
+ signal s_IF_PCAdrBypass: std_logic_vector(31 downto 0);
+
  --ID signals 
+ signal s_ID_flush : std_logic;
  signal s_ID_PCpassthrough : std_logic_vector(31 downto 0);
  signal s_ID_ConBus	: std_logic_VECTOR(11 downto 0);
  signal s_ID_inst	: std_logic_VECTOR(N-1 downto 0);
 
  --EX signals
+ signal s_EX_flush : std_logic;
  signal s_EX_A		: std_logic_VECTOR(N-1 downto 0);
  signal s_EX_B		: std_logic_VECTOR(N-1 downto 0);
  signal s_EX_conBus		: std_logic_VECTOR(11 downto 0);
@@ -277,6 +293,7 @@ component Reg_MEM
  signal s_EX_exten	: std_logic_VECTOR(N-1 downto 0);
 
  --MEM signals
+ signal s_MEM_flush : std_logic;
  signal s_MEM_PCpass : std_logic_vector(31 downto 0);
  signal s_MEM_PCmux: std_logic_vector(31 downto 0);
  signal s_MEM_Contemp	: std_logic_VECTOR(11 downto 0);
@@ -300,9 +317,10 @@ begin
 	pcInMuxIF: mux2t1_N generic map(N=>32) -- setlect either output of previous mux or rs to jump
 	port map(
 		i_S => s_EX_takeControl,
-		i_D0 => s_IF_incOut,
+		i_D0 => s_IF_PCAdrBypass,
 		i_D1 =>s_EX_finalTarget,
 		o_O => s_IF_PCin);
+
 
 	pcReg: reg_N generic map(N=>32)--PC reg
     port map(
@@ -311,6 +329,13 @@ begin
         iClk => iClk,
         iRst => iRst,
         oD => s_NextInstAddr);
+
+	adderBypassMux: mux2t1_N generic map(N=>32)
+	port map( --used to stall the PC by feeding it's original value
+		i_S => s_H_IF_PCstall,
+		i_D0 => s_IF_incOut,
+		i_D1 => s_NextInstAddr,
+		o_O => s_IF_PCAdrBypass);
 
 	incAdder: adder_N generic map(N=>32) --adder that offsets for word align
 	port map (
@@ -331,7 +356,14 @@ begin
              data => iInstExt,
              we   => iInstLd,
              q    => s_Inst);
-  
+
+--cHazard avoidence------------------------------------------------------------------------------------------------
+cHzard: cHazard  --cHazard avoidence
+    port map(
+		i_ID_control => s_H_ID_control,
+		i_EX_control => s_H_EX_control,
+		o_IF_stall => s_H_IF_PCstall,
+		o_IF_flush => open);--TODO connect once Will has stuff
 
 --IF/ID
 	RIF: Reg_IF
@@ -358,22 +390,25 @@ CU : controlUnit
         		 jump		=> s_jump,
         		 jumpReg	=> s_jumpReg,
         		 lui		=> s_lui,-- need to go to mux as cont compare 0 is shamt and 1 is lui fix shift 16 the number not the amount of bits "10000"
-			 extensionT	=> s_choose,
+			 	 extensionT	=> s_choose,
 	       		 branchInv	=> s_Inv,-- to xor gate with zero then and whit s_branch these got to branchSEl
         		 HALT		=> s_ID_ConBus(11),
-             		 JAL		=> s_JAL,
+             	 JAL		=> s_JAL,
        			 PCtoReg	=> s_PC2Reg);
 --controls
-		s_ID_ConBus(0) <= s_aluSrc;
-		s_ID_ConBus(1) <= s_regDst;
-		s_ID_ConBus(3) <= s_branch;
-		s_ID_ConBus(4) <= s_mem2Reg;
-		s_ID_ConBus(5) <= s_RegWr;
-		s_ID_ConBus(6) <= s_lui;
-		s_ID_ConBus(7) <= s_Inv;
-		s_ID_ConBus(8) <= s_jump;
-		s_ID_ConBus(9) <= s_jumpReg;
-		s_ID_ConBus(10) <= s_JAL;
+	s_ID_ConBus(0) <= s_aluSrc;
+	s_ID_ConBus(1) <= s_regDst;
+	s_ID_ConBus(3) <= s_branch;
+	s_ID_ConBus(4) <= s_mem2Reg;
+	s_ID_ConBus(5) <= s_RegWr;
+	s_ID_ConBus(6) <= s_lui;
+	s_ID_ConBus(7) <= s_Inv;
+	s_ID_ConBus(8) <= s_jump;
+	s_ID_ConBus(9) <= s_jumpReg;
+	s_ID_ConBus(10) <= s_JAL;
+
+	--detect if a control flow instruction was decoded
+	s_H_ID_control <= s_branch or s_jump or s_jumpReg;
 
 
 	extend_ID : extenders 
@@ -431,7 +466,7 @@ s_EX_jumpTargetFinal(31 downto 28) <= s_EX_PCou(31 downto 28);
 s_EX_jumpTargetFinal(27 downto 2) <= s_EX_jumpTarget;
 s_EX_jumpTargetFinal(1 downto 0) <= "00"; --builds final jump addr
 
-
+s_H_EX_control <= s_EX_conbus(3) or s_EX_conbus(8) or s_EX_conbus(9);
 
 jumpvsBranchMux: mux2t1_N generic map(N=>32)--select either the branch mux output or the jump addr to be written to the PC
     port map(
