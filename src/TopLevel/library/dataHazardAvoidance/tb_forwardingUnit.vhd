@@ -3,7 +3,7 @@ use IEEE.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 entity tb_forwardingUnit is
-    generic(gCLK_HPER : time := 1 ns);
+    generic(gCLK_HPER : time := 10 ns);
 end tb_forwardingUnit;
 
 architecture structural of tb_forwardingUnit is
@@ -38,7 +38,7 @@ begin
        i_ID_regRs   => s_ID_regRs,
        i_ID_regRt   => s_ID_regRt,
        i_EX_regRd   => s_EX_regRd,
-       i_MEM_regRd  => s_ID_regRd,
+       i_MEM_regRd  => s_MEM_regRd,
        i_EX_regWr   => s_EX_regWr,
        i_MEM_regWr  => s_MEM_regWr,
        o_ForwardA   => s_ForwardA,
@@ -60,28 +60,126 @@ begin
 	wait for CLK_PER;
 
     s_ID_regRs  <= "10000";
-    s_ID_regRt  <= "10000";
+    s_ID_regRt  <= "00000";
     s_EX_regRd  <= "10000";
-    s_MEM_regRd <= "10000";
+    s_MEM_regRd <= "00000";
     s_EX_regWr  <= '0';
     s_MEM_regWr <= '0';
 	wait for CLK_PER;
+    --ForwardA = 00
+    --ForwardB = 00
 
     s_ID_regRs  <= "10000";
-    s_ID_regRt  <= "10000";
+    s_ID_regRt  <= "00000";
     s_EX_regRd  <= "10000";
-    s_MEM_regRd <= "10000";
-    s_EX_regWr  <= '0';
+    s_MEM_regRd <= "00000";
+    s_EX_regWr  <= '1';
     s_MEM_regWr <= '0';
 	wait for CLK_PER;
+    --ForwardA = 10
+    --ForwardB = 00
 
     s_ID_regRs  <= "10000";
+    s_ID_regRt  <= "00000";
+    s_EX_regRd  <= "10001";
+    s_MEM_regRd <= "00000";
+    s_EX_regWr  <= '1';
+    s_MEM_regWr <= '0';
+	wait for CLK_PER;
+    --ForwardA = 00
+    --ForwardB = 00
+
+    s_ID_regRs  <= "00000";
     s_ID_regRt  <= "10000";
     s_EX_regRd  <= "10000";
+    s_MEM_regRd <= "00000";
+    s_EX_regWr  <= '0';
+    s_MEM_regWr <= '0';
+	wait for CLK_PER;
+    --ForwardA = 00
+    --ForwardB = 00
+
+    s_ID_regRs  <= "00000";
+    s_ID_regRt  <= "10000";
+    s_EX_regRd  <= "10000";
+    s_MEM_regRd <= "00000";
+    s_EX_regWr  <= '1';
+    s_MEM_regWr <= '0';
+	wait for CLK_PER;
+    --ForwardA = 00
+    --ForwardB = 10
+
+    s_ID_regRs  <= "00000";
+    s_ID_regRt  <= "10000";
+    s_EX_regRd  <= "10001";
+    s_MEM_regRd <= "00000";
+    s_EX_regWr  <= '1';
+    s_MEM_regWr <= '0';
+	wait for CLK_PER;
+    --ForwardA = 00
+    --ForwardB = 00
+
+    s_ID_regRs  <= "10000";
+    s_ID_regRt  <= "00000";
+    s_EX_regRd  <= "00000";
     s_MEM_regRd <= "10000";
     s_EX_regWr  <= '0';
     s_MEM_regWr <= '0';
 	wait for CLK_PER;
+    --ForwardA = 00
+    --ForwardB = 00
+
+    s_ID_regRs  <= "10000";
+    s_ID_regRt  <= "00000";
+    s_EX_regRd  <= "00000";
+    s_MEM_regRd <= "10000";
+    s_EX_regWr  <= '0';
+    s_MEM_regWr <= '1';
+	wait for CLK_PER;
+    --ForwardA = 01
+    --ForwardB = 00
+
+    s_ID_regRs  <= "10000";
+    s_ID_regRt  <= "00000";
+    s_EX_regRd  <= "00000";
+    s_MEM_regRd <= "10001";
+    s_EX_regWr  <= '0';
+    s_MEM_regWr <= '1';
+	wait for CLK_PER;
+    --ForwardA = 00
+    --ForwardB = 00
+
+    s_ID_regRs  <= "00000";
+    s_ID_regRt  <= "10000";
+    s_EX_regRd  <= "00000";
+    s_MEM_regRd <= "10000";
+    s_EX_regWr  <= '0';
+    s_MEM_regWr <= '0';
+	wait for CLK_PER;
+    --ForwardA = 00
+    --ForwardB = 00
+
+    s_ID_regRs  <= "00000";
+    s_ID_regRt  <= "10000";
+    s_EX_regRd  <= "00000";
+    s_MEM_regRd <= "10000";
+    s_EX_regWr  <= '0';
+    s_MEM_regWr <= '1';
+	wait for CLK_PER;
+    --ForwardA = 00
+    --ForwardB = 01
+
+    s_ID_regRs  <= "00000";
+    s_ID_regRt  <= "10000";
+    s_EX_regRd  <= "00000";
+    s_MEM_regRd <= "10001";
+    s_EX_regWr  <= '0';
+    s_MEM_regWr <= '1';
+	wait for CLK_PER;
+    --ForwardA = 00
+    --ForwardB = 00
+
+    
 
 
 

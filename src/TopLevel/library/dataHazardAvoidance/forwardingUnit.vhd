@@ -18,26 +18,29 @@ architecture behavioral of forwardingUnit is
 begin
 
     process(i_EX_regWr, i_EX_regRd, i_ID_regRs, i_ID_regRt, i_MEM_regWr, i_MEM_regRd)
-    begin
+    begin           
+
+    --Rs
+        --No Hazard
+    o_ForwardA <= "00";
         --EX Hazard
-            --Rs
     if (i_EX_regWr = '1') and (i_EX_regRd /= "00000") and (i_EX_regRd = i_ID_regRs) then
         o_ForwardA <= "10";
     end if;
-
-            --Rt
-    if (i_EX_regWr = '1') and (i_EX_regRd /= "00000") and (i_EX_regRd = i_ID_regRt) then
-        o_ForwardB <= "10";
-    end if;
-
         --MEM Hazard
-            --Rs 
     if (i_MEM_regWr = '1') and (i_MEM_regRd /= "00000") and not((i_EX_regWr = '1') and (i_EX_regRd /= "00000")
         and (i_EX_regRd = i_ID_regRs)) and (i_MEM_regRd = i_ID_regRs) then
         o_ForwardA <= "01";
     end if;
 
-            --Rt
+    --Rt
+        --No Hazard
+    o_ForwardB <= "00";
+        --EX Hazard
+    if (i_EX_regWr = '1') and (i_EX_regRd /= "00000") and (i_EX_regRd = i_ID_regRt) then
+        o_ForwardB <= "10";
+         --MEM Hazard
+    end if;
     if (i_MEM_regWr = '1') and (i_MEM_regRd /= "00000") and not((i_EX_regWr = '1') and (i_EX_regRd /= "00000")
         and (i_EX_regRd = i_ID_regRt)) and (i_MEM_regRd = i_ID_regRt) then
         o_ForwardB <= "01";
