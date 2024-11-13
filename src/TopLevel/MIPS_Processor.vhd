@@ -384,7 +384,7 @@ CU : controlUnit
       			 aluControl	=> s_aluCon, 
       			 memToReg	=> s_mem2Reg,
       			 regToMem	=> s_ID_ConBus(2), 
-       			 regWriteEn	=> s_RegWr,
+       			 regWriteEn	=> s_ID_ConBus(5),
        			 regDst		=> s_regDst,
        			 branch		=> s_branch,
         		 jump		=> s_jump,
@@ -417,7 +417,7 @@ CU : controlUnit
 			  o_exten => s_exten);
 
 RF : regfile 
-		port MAP(i_CLK   => iCLK,
+		port MAP(i_CLK   => not(iCLK),
 				 i_RST   => iRST,
        		     i_WE    => s_RegWr, --RegWr
         	     i_1S    => s_ID_inst(25 downto 21),	--RS
@@ -593,6 +593,7 @@ muM: mux2t1_N port map (i_S          => s_WB_Con(4),--Mem2Reg
 
 		--				s_RegWr <= s_WB_CON(5);
 
+	s_RegWr <= s_WB_Con(5);
 	s_Halt <= s_WB_Con(11);
 
 
