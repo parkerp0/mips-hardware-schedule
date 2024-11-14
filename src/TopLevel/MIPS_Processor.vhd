@@ -290,6 +290,8 @@ component mux4t1
 	signal s_H_ID_control: std_logic; 
 	signal s_H_EX_control: std_logic;
 	signal s_H_IF_PCstall: std_logic;
+	signal s_H_controlPCStall: std_logic;
+	signal s_H_controlFlush: std_logic;
 
  --IF signals
  signal s_IF_flush : std_logic;
@@ -368,6 +370,8 @@ begin
         iRst => iRst,
         oD => s_NextInstAddr);
 
+	s_H_IF_PCstall <= s_H_controlPCStall or s_stall; --stalling is getting excecuted slightly differently --I WILL EXPLAIN I SWEAR
+
 	adderBypassMux: mux2t1_N generic map(N=>32)
 	port map( --used to stall the PC by feeding it's original value
 		i_S => s_H_IF_PCstall,
@@ -400,18 +404,20 @@ cHzard: cHazard  --cHazard avoidence
     port map(
 		i_ID_control => s_H_ID_control,
 		i_EX_control => s_H_EX_control,
-		o_IF_stall => s_H_IF_PCstall,
-		o_IF_flush => open);--TODO connect once Will has stuff
+		o_IF_stall => s_H_controlPCStall,
+		o_IF_flush => s_H_controlFlush);--TODO connect once Will has stuff
 
+
+	s_IF_flush <= s_H_controlFlush or iRST;
 --IF/ID
 	RIF: Reg_IF
 		port MAP(i_CLK	=> iCLK,
-       			 i_RST	=> iRST,
+       			 i_RST	=> s_IF_flush,
        			 i_WE	=> s_IF_Write,--WB Reg write might need to be used in the future ONLY AS SIGNAL 
        			 i_PCNext => s_IF_incOut,--PC +4 form Fetch????
        			 i_Inst	=> s_Inst,
        			 o_PCNext => s_ID_PCpassthrough,	 -- THIS IS THE line out of PC+4 and should og right into RID
-       			 o_Inst	=> s_ID_inst); --ALL past fetch use this.
+       			 o_Inst	=> s_ID_inst); --ALL of ID stage uses this
 
 --------------------ID MODULES---------------------------------------------------------------------------------------------------------------
 
