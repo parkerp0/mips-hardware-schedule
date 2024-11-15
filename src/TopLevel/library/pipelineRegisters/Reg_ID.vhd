@@ -33,6 +33,8 @@ entity Reg_ID is
 --Control Signals
 	i_ALUOPID	   : in std_logic_vector(141 downto 138);
 	i_ControlID        : in std_logic_vector(153 downto 142);  
+  i_flush  : in std_logic;
+  i_ID_inst     : in std_logic_vector (31 downto 0);
 	
 
 --DataPath OUTPUT
@@ -47,7 +49,8 @@ entity Reg_ID is
   o_RegJumpTarget : out std_logic_vector(25 downto 0);
 --Control Signals
 	o_ALUOPID	   : out std_logic_vector(141 downto 138);
-	o_ControlID        : out std_logic_vector(153 downto 142));  
+	o_ControlID        : out std_logic_vector(153 downto 142);
+  o_EX_inst       : out std_logic_vector(31 downto 0));  
 
 end Reg_ID;
 
@@ -154,5 +157,23 @@ end generate RegGenRsID;
 	      i_D	 => i_ControlID(i),
               o_Q        => o_ControlID(i)); 
   end generate RegGenControlID;
+
+  RegGenEXInst: for i in 0 to 31 generate
+    RegEXInst: dffg port map(
+            i_CLK      => i_CLK,     
+            i_RST      => i_RST,  
+            i_WE       => i_WE,  
+            i_D	       => i_ID_inst(i),
+            o_Q        => o_EX_inst(i)); 
+end generate RegGenEXInst;
+
+
+
+  -- process(i_flush, i_ID_inst)
+  -- begin
+  --   if (i_flush = '1') then
+  --     o_EX_inst  <= x"00000000";
+  --     end if;
+  -- end process;
 	
 end structural;
