@@ -28,6 +28,8 @@ entity Reg_EX is
 	i_ReadData2EX       : in std_logic_vector(95 downto 64);	--Read data 2 EXfrom ID
 	i_WriteRegEX       : in std_logic_vector(100 downto 96);	--Write Reg
 	i_ControlBusEX       : in std_logic_vector(112 downto 101);	--All std logic in a bus 
+  i_ovfEX : in std_logic;
+  o_ovfMEM : out std_logic;
 
 	o_PCpassEX	  : out std_logic_vector(31 downto 0);  --Brench target
         o_AluOutEX      : out std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt
@@ -48,6 +50,13 @@ architecture structural of Reg_EX is
   end component; 
 
 begin
+
+  OVF: dffg port map(
+    i_CLK => i_CLK,
+    i_RST => i_RST,
+    i_WE => i_WE,
+    i_D => i_ovfEX,
+    o_Q => o_ovfMEM);
   
   RegGenBranchTargetEX: for i in 0 to 31 generate
     RegBranchTargetEX: dffg port map(

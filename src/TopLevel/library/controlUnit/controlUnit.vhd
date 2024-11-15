@@ -26,6 +26,7 @@ architecture mixed of controlUnit is
 
 
     signal branchINS,jumpINS,rINS,swINS,lwINS,jr,luiSig,syscall: std_logic;
+    signal s_HALT: std_logic;
 
 begin
 
@@ -41,9 +42,9 @@ begin
     JAL <= (not opcode(5)) and (not opcode(4)) and (not opcode(3)) and (not opcode(2)) and opcode(1) and opcode(0);
     luiSig <= opcode(0) and opcode(1) and opcode(2) and opcode(3);
     syscall <= (not func(5)) and (not func(4)) and func(3) and func(2) and (not func(1)) and (not func(0)) and rINS;
+    s_HALT <= ((not opcode(5)) and opcode(4) and (not opcode(3)) and opcode(2) and (not opcode(1)) and (not opcode(0))) and (not syscall); --halt only on halt
 
-
-    HALT <= ((not opcode(5)) and opcode(4) and (not opcode(3)) and opcode(2) and (not opcode(1)) and (not opcode(0))) and (not syscall); --halt only on halt
+    HALT <= s_HALT;
     branchInv <= branchINS and opcode(0) and (not syscall);
     extensionT <= opcode(3) and opcode(2) and (not syscall);
     aluSrc <= rINS nor branchINS;--jump instructions don't use ALU so we don't care and R-ins + branch instructions use reg loads
@@ -52,7 +53,7 @@ begin
     regToMem <= swINS and (not syscall);
     regWriteEn <= not(jr or branchIns or swINS or (jumpINS and not opcode(0))) and (not syscall);
     regDst <= rINS and (not syscall); -- only set on r-type
-    branch <= branchIns and (not syscall); -- only on branch register
+    branch <= branchIns and (not syscall) and (not s_HALT); -- only on branch register
     jump <= jumpIns and (not syscall); --only on jump register
     jumpReg <= jr and (not syscall);--only on jump to register
     lui <= luiSig and (not syscall); --only active on lui
