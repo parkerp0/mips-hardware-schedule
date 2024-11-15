@@ -151,8 +151,10 @@ begin
 
     flag0: process(adderOut)
     begin
-        if(adderOut = x"00000000") then o_zero <= '1';
-        else o_zero <= '0'; end if;
+        o_zero <= '0'; 
+        if(adderOut = x"00000000") then 
+        o_zero <= '1';
+        end if;
     end process;
 
     sltProc: process(i_s,adderOut)

@@ -27,7 +27,8 @@ entity Reg_MEM is
   i_WBAlt      : in std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt)
 	i_WriteRegMEM       : in std_logic_vector(68 downto 64);	--Write Reg from MEM
 	i_ControlBusMEM       : in std_logic_vector(80 downto 69);	--All std logic in a bus 
-
+  i_ovfMEM : in std_logic;
+	o_ovfWB : out std_logic;
 	o_ReadDataMEM	  : out std_logic_vector(31 downto 0);  -- data out of mem (Read data) 
   o_WBAlt      : out std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt)
 	o_WriteRegMEM       : out std_logic_vector(68 downto 64);	--Write Reg
@@ -46,6 +47,13 @@ architecture structural of Reg_MEM is
   end component; 
 
 begin
+
+  OVF: dffg port map(
+    i_CLK => i_CLK,
+    i_RST => i_RST,
+    i_WE => i_WE,
+    i_D => i_ovfMEM,
+    o_Q => o_ovfWB);
   
   RegGenReadDataMEM: for i in 0 to 31 generate
     RegReadDataMEM: dffg port map(

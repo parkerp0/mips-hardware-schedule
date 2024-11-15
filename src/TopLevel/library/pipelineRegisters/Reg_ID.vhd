@@ -26,12 +26,15 @@ entity Reg_ID is
         i_ReadData1ID       : in std_logic_vector(63 downto 32);   	--Read data 1
 	i_ReadData2ID       : in std_logic_vector(95 downto 64); 		--Read Data 2
 	i_SignExtendID      : in std_logic_vector(127 downto 96); 	--instr[15-0]>sign extend- immvalue
+  i_RsID            : in std_logic_vector(4 downto 0);
 	i_RtID	          : in std_logic_vector(132 downto 128); 	--instr[20-16] -Rt
 	i_RdID              : in std_logic_vector(137 downto 133); 	--instr[15-11] -Rd
   i_RegJumpTarget : in std_logic_vector(25 downto 0);
 --Control Signals
 	i_ALUOPID	   : in std_logic_vector(141 downto 138);
 	i_ControlID        : in std_logic_vector(153 downto 142);  
+  i_flush  : in std_logic;
+  i_ID_inst     : in std_logic_vector (31 downto 0);
 	
 
 --DataPath OUTPUT
@@ -40,12 +43,14 @@ entity Reg_ID is
         o_ReadData1ID       : out std_logic_vector(63 downto 32);   	--Read data 1
 	o_ReadData2ID       : out std_logic_vector(95 downto 64); 	--Read Data 2
 	o_SignExtendID      : out std_logic_vector(127 downto 96); 	--instr[15-0]>sign extend- immvalue
+  o_RsID            : out std_logic_vector(4 downto 0);
 	o_RtID	          : out std_logic_vector(132 downto 128); 	--instr[20-16] -Rt
 	o_RdID              : out std_logic_vector(137 downto 133); 	--instr[15-11] -Rd
   o_RegJumpTarget : out std_logic_vector(25 downto 0);
 --Control Signals
 	o_ALUOPID	   : out std_logic_vector(141 downto 138);
-	o_ControlID        : out std_logic_vector(153 downto 142));  
+	o_ControlID        : out std_logic_vector(153 downto 142);
+  o_EX_inst       : out std_logic_vector(31 downto 0));  
 
 end Reg_ID;
 
@@ -97,6 +102,15 @@ begin
               o_Q        => o_SignExtendID(i)); 
   end generate RegGenSignExtendID;
 
+  RegGenRsID: for i in 0 to 4 generate
+  RegRsIDg: dffg port map(
+            i_CLK      => i_CLK,     
+            i_RST      => i_RST,  
+            i_WE       => i_WE,  
+      i_D	 => i_RsID(i),
+            o_Q        => o_RsID(i)); 
+end generate RegGenRsID;
+
  RegGenRtID: for i in 128 to 132 generate
     RegRtIDg: dffg port map(
               i_CLK      => i_CLK,     
@@ -143,5 +157,23 @@ begin
 	      i_D	 => i_ControlID(i),
               o_Q        => o_ControlID(i)); 
   end generate RegGenControlID;
+
+  RegGenEXInst: for i in 0 to 31 generate
+    RegEXInst: dffg port map(
+            i_CLK      => i_CLK,     
+            i_RST      => i_RST,  
+            i_WE       => i_WE,  
+            i_D	       => i_ID_inst(i),
+            o_Q        => o_EX_inst(i)); 
+end generate RegGenEXInst;
+
+
+
+  -- process(i_flush, i_ID_inst)
+  -- begin
+  --   if (i_flush = '1') then
+  --     o_EX_inst  <= x"00000000";
+  --     end if;
+  -- end process;
 	
 end structural;

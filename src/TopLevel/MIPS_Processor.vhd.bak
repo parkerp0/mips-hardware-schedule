@@ -59,7 +59,25 @@ architecture structure of MIPS_Processor is
 
 
 
+  component reg_N is
+    generic(N : integer := 32);
+    port(iD : in std_logic_vector(N-1 downto 0);
+         iW : in std_logic;
+         iClk : in std_logic;
+         iRst : in std_logic;
+         oD : out std_logic_vector(N-1 downto 0));
+    end component;
 
+	component adder_N is
+		generic(N :integer := 32);
+		port(
+			iA : in std_logic_vector(N-1 downto 0);
+			iB : in std_logic_vector(N-1 downto 0);
+			iC : in std_logic;
+			oC : out std_logic;
+			oZ : out std_logic_vector(N-1 downto 0);
+			oOvf : out std_logic);
+		end component;
 
   component mem is
     generic(ADDR_WIDTH : integer ;
@@ -108,6 +126,16 @@ architecture structure of MIPS_Processor is
          i_imm    : in  std_logic_vector(15 downto 0);                        
          o_exten  : out std_logic_vector(31 downto 0));
   end component;
+  
+  component hazardDetectionUnit
+	port(i_IF_regRs    : in std_logic_vector(4 downto 0);
+	i_IF_regRt    : in std_logic_vector(4 downto 0);
+	i_ID_regRt    : in std_logic_vector(4 downto 0);
+	i_ID_memRead  : in std_logic;
+	o_PCWrite     : out std_logic;
+	o_IFWrite     : out std_logic;
+	o_controlMUX  : out std_logic);
+	end component;
 
 -----------------------------------------------------------------------------------------------
   component ControlUnit
@@ -123,32 +151,12 @@ architecture structure of MIPS_Processor is
         jump: out std_logic; --if an instruction wants to jump to an immediate value
         jumpReg: out std_logic; --if a register value should be loaded into PC directly
         lui: out std_logic; --if the immediate value should be sll 16 before load
-	extensionT: out std_logic; --0 if sign extension and 1 if zero extension
+		extensionT: out std_logic; --0 if sign extension and 1 if zero extension
         branchInv: out std_logic; -- invert the zero bit for bne
         HALT: out std_logic; --stop running code
         JAL: out std_logic; --JAL FFS
         PCtoReg: out std_logic); --save the PC to a register for the JAL ins
  end component;
-
- component fetchModule
-	port(
-        jumpAddr: in std_logic_vector(25 downto 0);
-        branchAddr: in std_logic_vector(15 downto 0); --offset address for adding to the branch
-        jr: in std_logic_vector(31 downto 0); --for writing a register into PC
-        --both branch and jump addr will be implicitly sll 2 to complete mem align
-        branchSel: in std_logic; 
-        --in current design and gate with zero output of alu is not internal to the fetch logic
-        jumpSel: in std_logic; --0= other 1= use jump
-        jrSel: in std_logic; -- 0= other 1= use register for pc
-        iClk: in std_logic;
-        iRst: in std_logic;
-        i_W: in std_logic;
-        pcOut: out std_logic_vector(31 downto 0);--for IMEM
-        pcOutInc: out std_logic_vector(31 downto 0);--JAL instruction support also needed
-        nextInstAddr: out std_logic_vector(31 downto 0));
-        --debug port for reading the state easily on a testbench
- end component;
-
  component ALUControl
 	port(   i_aluControl	:in std_logic_vector(3 downto 0);	--opcode
 		i_function	:in std_logic_vector(5 downto 0);	--function
@@ -177,9 +185,10 @@ component Reg_ID
 	i_SignExtendID      : in std_logic_vector(127 downto 96); 	--instr[15-0]>sign extend- immvalue
 	i_RtID	          : in std_logic_vector(132 downto 128); 	--instr[20-16] -Rt
 	i_RdID              : in std_logic_vector(137 downto 133); 	--instr[15-11] -Rd
+	i_regJumpTarget : in std_logic_vector(25 downto 0); --instr[25-0] for jump target building
 --Control Signals
 	i_ALUOPID	   : in std_logic_vector(141 downto 138);
-	i_ControlID        : in std_logic_vector(149 downto 142);  
+	i_ControlID        : in std_logic_vector(153 downto 142);  
 	
 
 --DataPath OUTPUT
@@ -190,9 +199,10 @@ component Reg_ID
 	o_SignExtendID      : out std_logic_vector(127 downto 96); 	--instr[15-0]>sign extend- immvalue
 	o_RtID	          : out std_logic_vector(132 downto 128); 	--instr[20-16] -Rt
 	o_RdID              : out std_logic_vector(137 downto 133); 	--instr[15-11] -Rd
+	o_regJumpTarget : out std_logic_vector(25 downto 0);
 --Control Signals
 	o_ALUOPID	   : out std_logic_vector(141 downto 138);
-	o_ControlID        : out std_logic_vector(149 downto 142));  
+	o_ControlID        : out std_logic_vector(153 downto 142));  
 
 	end component;
 
@@ -200,16 +210,16 @@ component Reg_EX
 	port(i_CLK        : in std_logic;                          -- Clock input
         i_RST        : in std_logic;                          -- Reset input
         i_WE         : in std_logic;                          -- Write enable input
-	i_BranchTargetEX	  : in std_logic_vector(31 downto 0);  --Brench target
-        i_AluOutEX      : in std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt
-	i_ReadData2EX       : in std_logic_vector(95 downto 64);	--Read data 2 EXfrom ID
-	i_WriteRegEX       : in std_logic_vector(100 downto 96);	--Write Reg
-	i_ControlBusEX       : in std_logic_vector(105 downto 101);	--All std logic in a bus 
-	o_BranchTargetEX	  : out std_logic_vector(31 downto 0);  --Brench target
-        o_AluOutEX      : out std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt
-	o_ReadData2EX       : out std_logic_vector(95 downto 64);	--Read data 2 EXfrom ID
-	o_WriteRegEX       : out std_logic_vector(100 downto 96);	--Write Reg
-	o_ControlBusEX       : out std_logic_vector(105 downto 101));	--All std logic in a bus 
+		i_PCpassEX	  : in std_logic_vector(31 downto 0);  --PC passthrough
+		i_AluOutEX      : in std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt
+		i_ReadData2EX       : in std_logic_vector(95 downto 64);	--Read data 2 EXfrom ID
+		i_WriteRegEX       : in std_logic_vector(100 downto 96);	--Write Reg
+		i_ControlBusEX       : in std_logic_vector(112 downto 101);	--All std logic in a bus 
+		o_PCpassEX	  : out std_logic_vector(31 downto 0);  --PC passthrough
+		o_AluOutEX      : out std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt
+		o_ReadData2EX       : out std_logic_vector(95 downto 64);	--Read data 2 EXfrom ID
+		o_WriteRegEX       : out std_logic_vector(100 downto 96);	--Write Reg
+		o_ControlBusEX       : out std_logic_vector(112 downto 101));	--All std logic in a bus 
 	end component;
 
 component Reg_MEM
@@ -217,13 +227,43 @@ component Reg_MEM
         i_RST        : in std_logic;                          -- Reset input
         i_WE         : in std_logic;                          -- Write enable input
 	i_ReadDataMEM	  : in std_logic_vector(31 downto 0);  -- data out of mem (Read data) 
-        i_AluOutMEM      : in std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt)
+	i_WBAlt      : in std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt)
 	i_WriteRegMEM       : in std_logic_vector(68 downto 64);	--Write Reg from MEM
-	i_ControlBusMEM       : in std_logic_vector(70 downto 69);	--All std logic in a bus 
+	i_ControlBusMEM       : in std_logic_vector(80 downto 69);	--All std logic in a bus 
 	o_ReadDataMEM	  : out std_logic_vector(31 downto 0);  -- data out of mem (Read data) 
-        o_AluOutMEM      : out std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt)
+	o_WBAlt      : out std_logic_vector(63 downto 32);   	--Output of ALU (ALU resualt)
 	o_WriteRegMEM       : out std_logic_vector(68 downto 64);	--Write Reg
-	o_ControlBusMEM       : out std_logic_vector(70 downto 69));	--All std logic in a bus 
+	o_ControlBusMEM       : out std_logic_vector(80 downto 69));	--All std logic in a bus 
+	end component;
+
+component forwardingUnit
+     port (i_ID_regRs  : in std_logic_vector(4 downto 0);
+          i_ID_regRt  : in std_logic_vector(4 downto 0);
+          i_EX_regRd  : in std_logic_vector(4 downto 0);
+          i_MEM_regRd : in std_logic_vector(4 downto 0);
+          i_EX_regWr  : in std_logic;
+          i_MEM_regWr : in std_logic;
+          o_ForwardA  : out std_logic_vector(1 downto 0);
+          o_ForwardB  : out std_logic_vector(1 downto 0));
+		  end component;
+
+component hazardDetectionUnit
+	port (i_ID_regRs    : in std_logic_vector(4 downto 0);
+	i_ID_regRt    : in std_logic_vector(4 downto 0);
+	i_EX_regRt    : in std_logic_vector(4 downto 0);
+	i_EX_memRead  : in std_logic;
+	o_PCWrite     : out std_logic;
+	o_IFWrite     : out std_logic;
+	o_stall       : out std_logic);
+	end component;
+
+component mux4t1 
+	port (i_S        : in std_logic_vector(1 downto 0);
+	i_D0         : in std_logic_vector(N-1 downto 0); 
+	i_D1         : in std_logic_vector(N-1 downto 0);
+	i_D2         : in std_logic_vector(N-1 downto 0); 
+	i_D3         : in std_logic_vector(N-1 downto 0);
+	o_O          : out std_logic_vector(N-1 downto 0));
 	end component;
 
   signal s_A  : std_logic_vector(N-1 downto 0);
@@ -237,49 +277,66 @@ component Reg_MEM
   signal s_Inv		: std_logic;
   signal s_branch	: std_logic;
   signal s_Zero		: std_logic;
-  signal s_DoBranch	: std_logic;
   signal s_Mem2Reg	: std_logic;
-  signal s_WrData	: std_logic_VECTOR(N-1 downto 0);
   signal s_regDst	: std_logic;
   signal s_jump		: std_logic;
   signal s_jumpReg	: std_logic;
   signal s_lui		: std_logic;
   signal s_PC2Reg	: std_logic;
-  signal s_PcOut	: std_logic_VECTOR(N-1 downto 0);
   signal s_shamt	: std_logic_vector(4 downto 0); 
   signal s_aluOut	: std_logic_VECTOR(N-1 downto 0);
   signal s_JAL : std_logic;
-  signal s_RegWrDestAddr: std_logic_vector(4 downto 0);
   signal s_tempOVF: std_logic;
---multicycle signals
- signal s_InstIF	: std_logic_VECTOR(N-1 downto 0);
- signal s_PCOutIF	: std_logic_VECTOR(N-1 downto 0);
- signal s_ConBus	: std_logic_VECTOR(7 downto 0);
- signal s_WrRegTempMEM	: std_logic_VECTOR(N-1 downto 0);
- signal s_WrRegMEM	: std_logic_VECTOR(4 downto 0);
- signal s_WrDataTempWB	: std_logic_VECTOR(N-1 downto 0);
- signal s_WrDataWB	: std_logic_VECTOR(N-1 downto 0);
- signal s_ConWB		: std_logic_VECTOR(1 downto 0);
- signal s_AID		: std_logic_VECTOR(N-1 downto 0);
- signal s_BID		: std_logic_VECTOR(N-1 downto 0);
- signal s_extenID	: std_logic_VECTOR(N-1 downto 0);
- signal s_Rt		: std_logic_VECTOR(4 downto 0);
- signal s_Rd		: std_logic_VECTOR(4 downto 0);
- signal s_aluConID	: std_logic_VECTOR(3 downto 0);
- signal s_RegWrDstAddr	: std_logic_VECTOR(4 downto 0);
- signal s_ConEX		: std_logic_VECTOR(4 downto 0);
- signal s_ConMEM	: std_logic_VECTOR(1 downto 0);
- signal s_ALUOutEX	: std_logic_VECTOR(N-1 downto 0);
- signal s_BEX		: std_logic_VECTOR(N-1 downto 0);
- signal s_WrRegEX	: std_logic_VECTOR(4 downto 0);
- signal s_ReadDataMEM	: std_logic_VECTOR(N-1 downto 0);
- signal s_ConID		: std_logic_VECTOR(7 downto 0);
- signal s_PcOutID	: std_logic_VECTOR(N-1 downto 0);
- signal s_BrchTarEX	: std_logic_VECTOR(N-1 downto 0);
- signal s_ContempMEM	: std_logic_VECTOR(4 downto 0);
- signal s_ALUOutMEM	: std_logic_VECTOR(N-1 downto 0);
- signal s_PCsrc		: std_logic;
+  
 
+ --IF signals
+ signal s_IF_PCin : std_logic_vector(31 downto 0);
+ signal s_IF_incOut : std_logic_vector(31 downto 0);
+ signal s_IF_PCWrite : std_logic;
+ signal s_IF_Write : std_logic;
+ constant offset : std_logic_vector := x"00000004"; -- constant add offset for inc adder
+ 
+ --ID signals 
+ signal s_ID_PCpassthrough : std_logic_vector(31 downto 0);
+ signal s_ID_ConBus	: std_logic_VECTOR(11 downto 0);
+ signal s_ID_inst	: std_logic_VECTOR(N-1 downto 0);
+ signal s_stall     : std_logic;
+
+ --EX signals
+ signal s_EX_A		: std_logic_VECTOR(N-1 downto 0);
+ signal s_EX_B		: std_logic_VECTOR(N-1 downto 0);
+ signal s_EX_conBus		: std_logic_VECTOR(11 downto 0);
+ signal s_EX_PCou : std_logic_vector(31 downto 0);
+ signal s_EX_branchOut : std_logic_vector(31 downto 0);
+ signal s_EX_jumpTarget : std_logic_vector(25 downto 0);
+ signal s_EX_jumpTargetFinal : std_logic_vector(31 downto 0);
+ signal s_EX_jMuxtoJrMux : std_logic_vector (31 downto 0);
+ signal s_EX_finalTarget: std_logic_vector(31 downto 0);
+ signal s_EX_takeControl: std_logic;
+ signal s_EX_RegWrDstAddr	: std_logic_VECTOR(4 downto 0);
+ signal s_EX_aluCon	: std_logic_VECTOR(3 downto 0);
+ signal s_EX_Rd		: std_logic_VECTOR(4 downto 0);
+ signal s_EX_Rt		: std_logic_VECTOR(4 downto 0);
+ signal s_EX_exten	: std_logic_VECTOR(N-1 downto 0);
+ signal s_EX_ForwardA  : std_logic_vector(1 downto 0);
+ signal s_EX_ForwardB  : std_logic_vector(1 downto 0);
+ signal s_EX_STANFORDALUInputA : std_logic_vector(N-1 downto 0);
+ signal s_EX_STANFORDALUINPUTB : std_logic_vector(N-1 downto 0);
+
+
+ --MEM signals
+ signal s_MEM_PCpass : std_logic_vector(31 downto 0);
+ signal s_MEM_PCmux: std_logic_vector(31 downto 0);
+ signal s_MEM_Contemp	: std_logic_VECTOR(11 downto 0);
+ signal s_MEM_B		: std_logic_VECTOR(N-1 downto 0);
+ signal s_MEM_WrReg	: std_logic_VECTOR(4 downto 0);
+ signal s_MEM_ALUOut	: std_logic_VECTOR(N-1 downto 0);
+
+--WB signals
+signal s_WB_ReadData	: std_logic_VECTOR(N-1 downto 0);
+signal s_WB_ALUOutMEM	: std_logic_VECTOR(N-1 downto 0);
+signal s_WB_Con		: std_logic_VECTOR(11 downto 0);
+signal s_WB_WrRegTemp	: std_logic_VECTOR(4 downto 0);
 
 begin
  
@@ -288,6 +345,32 @@ begin
     s_IMemAddr <= s_NextInstAddr when '0',
       iInstAddr when others;
 
+	pcInMuxIF: mux2t1_N generic map(N=>32) -- setlect either output of previous mux or rs to jump
+	port map(
+		i_S => s_EX_takeControl,
+		i_D0 => s_IF_incOut,
+		i_D1 =>s_EX_finalTarget,
+		o_O => s_IF_PCin);
+
+	pcReg: reg_N generic map(N=>32)--PC reg
+    port map(
+        iD => s_IF_PCin,
+        iW => s_IF_PCWrite,
+        iClk => iClk,
+        iRst => iRst,
+        oD => s_NextInstAddr);
+
+	incAdder: adder_N generic map(N=>32) --adder that offsets for word align
+	port map (
+		iA =>s_NextInstAddr,
+		iB => offset,
+		iC => '0',
+		oC => open, --at the moment don't care about running to the end of the text mem
+		oZ => s_IF_incOut,
+		oOvf => open);
+
+	
+
   IMem: mem
       generic map(ADDR_WIDTH => ADDR_WIDTH,
                   DATA_WIDTH => N)
@@ -295,57 +378,38 @@ begin
              addr => s_IMemAddr(11 downto 2),
              data => iInstExt,
              we   => iInstLd,
-             q    => s_InstIF);
+             q    => s_Inst);
   
-  
-  DMem: mem
-    generic map(ADDR_WIDTH => ADDR_WIDTH,
-                DATA_WIDTH => N)
-    port map(clk  => iCLK,
-             addr => s_DMemAddr(11 downto 2),
-             data => s_DMemData,
-             we   => s_DMemWr,
-             q    => s_DMemOut);
 
-
-	
-	
-	
-
-
-	FM : fetchModule
-		port MAP(jumpAddr	=> s_Inst(25 downto 0),
-        		 branchAddr	=> s_Inst(15 downto 0),
-        		 jr		=> s_A,
-        		 branchSel	=> s_DoBranch, --I dont think that this is right and would be from a diffrent inst
-        		 jumpSel	=> s_jump,
-        		 jrSel		=> s_jumpReg,
-             		 i_W	        => '1',
-        		 pcOut		=> s_NextInstAddr,
-			 iCLK		=> iCLK,
-			 iRST		=> iRST,
-			 pcOutInc	=> s_PcOut, --goes to RIF also on MUX to WrData in REG
-			 nextInstAddr   => open);--to wrdata);
-
---imem
+--IF/ID
 	RIF: Reg_IF
 		port MAP(i_CLK	=> iCLK,
        			 i_RST	=> iRST,
-       			 i_WE	=> '1',--WB Reg write might need to be used in the future ONLY AS SIGNAL 
-       			 i_PCNext => s_PcOut,--PC +4 form Fetch????
+       			 i_WE	=> s_IF_Write,--WB Reg write might need to be used in the future ONLY AS SIGNAL 
+       			 i_PCNext => s_IF_incOut,--PC +4 form Fetch????
        			 i_Inst	=> s_Inst,
-       			 o_PCNext => s_PcOutIF,	 -- THIS IS THE line out of PC+4 and should og right into RID
-       			 o_Inst	=> s_InstIF); --ALL past fetch use this.
+       			 o_PCNext => s_ID_PCpassthrough,	 -- THIS IS THE line out of PC+4 and should og right into RID
+       			 o_Inst	=> s_ID_inst); --ALL past fetch use this.
 
--------------------------------------------------------------------------------------------------------------------------------------
+--------------------ID MODULES---------------------------------------------------------------------------------------------------------------
+
+HDU: hazardDetectionUnit
+		port MAP(i_ID_regRs   => s_ID_inst(25 downto 21),
+				 i_ID_regRt   => s_ID_inst(20 downto 16),
+				 i_EX_regRt   => s_EX_Rt,
+				 i_EX_memRead => s_EX_conBus(4),
+				 o_PCWrite    => s_IF_PCWrite,
+				 o_IFWrite    => s_IF_Write,
+				 o_stall      => s_stall);
+				
 
 CU : controlUnit
-		port MAP(opcode		=> s_InstIF(31 downto 26), -- thiese are the only 2 inputs to CU
-       			 func		=> s_InstIF(5 downto 0),--<-'
+		port MAP(opcode		=> s_ID_inst(31 downto 26), -- thiese are the only 2 inputs to CU
+       			 func		=> s_ID_inst(5 downto 0),--<-'
        			 aluSrc		=> s_aluSrc, 
       			 aluControl	=> s_aluCon, 
       			 memToReg	=> s_mem2Reg,
-      			 regToMem	=> s_DMemWr, 
+      			 regToMem	=> s_ID_ConBus(2), 
        			 regWriteEn	=> s_RegWr,
        			 regDst		=> s_regDst,
        			 branch		=> s_branch,
@@ -354,48 +418,36 @@ CU : controlUnit
         		 lui		=> s_lui,-- need to go to mux as cont compare 0 is shamt and 1 is lui fix shift 16 the number not the amount of bits "10000"
 			 extensionT	=> s_choose,
 	       		 branchInv	=> s_Inv,-- to xor gate with zero then and whit s_branch these got to branchSEl
-        		 HALT		=> s_Halt,
+        		 HALT		=> s_ID_ConBus(11),
              		 JAL		=> s_JAL,
        			 PCtoReg	=> s_PC2Reg);
 --controls
-		s_ConBus(0) <= s_aluSrc;
-		s_ConBus(1) <= s_regDst;
-		s_ConBus(2) <= s_DMemWr;
-		s_ConBus(3) <= s_branch;
-		s_ConBus(4) <= s_mem2Reg;
-		s_ConBus(5) <= s_RegWr;
-		s_ConBus(6) <= s_lui;
-		s_ConBus(7) <= s_Inv;
+		s_ID_ConBus(0) <= s_aluSrc;
+		s_ID_ConBus(1) <= s_regDst;
+		s_ID_ConBus(3) <= s_branch;
+		s_ID_ConBus(4) <= s_mem2Reg;
+		s_ID_ConBus(5) <= s_RegWr;
+		s_ID_ConBus(6) <= s_lui;
+		s_ID_ConBus(7) <= s_Inv;
+		s_ID_ConBus(8) <= s_jump;
+		s_ID_ConBus(9) <= s_jumpReg;
+		s_ID_ConBus(10) <= s_JAL;
 
 
-EX : extenders 
-		port map (i_s_z   => s_choose,--????
-			  i_imm   => s_InstIF(15 downto 0),
+	extend_ID : extenders 
+		port map (i_s_z   => s_choose,
+			  i_imm   => s_ID_inst(15 downto 0),
 			  o_exten => s_exten);
-
-
- MUXJAL: mux2t1_N
-  	generic MAP (N=>5)
-		port MAP(i_S	=> s_JAL,	
-     		     i_D0	=> s_WrRegTempMEM,		
-      		     i_D1	=> "11111",
-      		     o_O	=> s_WrRegMEM);
-MUXWR: mux2t1_N
-		port MAP(i_S	=> s_PC2Reg,	
-     		     i_D0	=> s_WrDataTempWB,		
-      		     i_D1	=> s_PcOut,
-      		     o_O	=> s_WrDataWB);
-
 
 RF : regfile 
 		port MAP(i_CLK   => iCLK,
-			 i_RST   => iRST,
-       		         i_WE    => s_ConWB(0), --RegWr
-        	         i_1S    => s_InstIF(25 downto 21),	--RS
-			 i_2S    => s_InstIF(20 downto 16),   	--RT                    
-        	         i_S     => s_WrRegMEM,
-        		 i_D     => s_WrDataWB, 
-      		         o_1Out  => s_A,
+				 i_RST   => iRST,
+       		     i_WE    => s_RegWr, --RegWr
+        	     i_1S    => s_ID_inst(25 downto 21),	--RS
+			 	 i_2S    => s_ID_inst(20 downto 16),   	--RT                    
+        	     i_S     => s_RegWrAddr,
+        		 i_D     => s_RegWrData, 
+      		     o_1Out  => s_A,
 		         o_2Out  => s_B);
 
 
@@ -403,111 +455,192 @@ RF : regfile
 		port MAP(i_CLK		=> iCLK,
         		i_RST		=> iRST,
         		i_WE		=> '1',
-        		i_PCNextID	=> s_PcOutIF, --this should got into an adder with PC+4
+        		i_PCNextID	=> s_ID_PCpassthrough, --this should got into an adder with PC+4
         		i_ReadData1ID	=> s_A, -- will now be the name of the new Reg
 			i_ReadData2ID	=> s_B,
 			i_SignExtendID	=> s_exten,
-			i_RtID		=> s_InstIF(20 downto 16),
-			i_RdID 		=> s_InstIF(15 downto 11),
+			i_RtID		=> s_ID_inst(20 downto 16),
+			i_RdID 		=> s_ID_inst(15 downto 11),
+			i_regJumpTarget => s_ID_inst(25 downto 0),
 			i_ALUOPID	=> s_aluCon,
-			i_ControlID	=> s_ConBus,
- 		        o_PCNextID	=> s_PcOutID,--? goes to add but where
- 		        o_ReadData1ID	=> s_AID,
-			o_ReadData2ID	=> s_BID,
-			o_SignExtendID	=> s_extenID,
-			o_RtID		=> s_Rt,
-			o_RdID		=> s_Rd,
-			o_ALUOPID	=> s_aluConID,
-			o_ControlID	=> s_ConID);  
+			i_ControlID	=> s_ID_ConBus,
+ 		    o_PCNextID	=> s_EX_PCou,--? goes to add but where
+ 		    o_ReadData1ID	=> s_EX_A,
+			o_ReadData2ID	=> s_EX_B,
+			o_SignExtendID	=> s_EX_exten,
+			o_regJumpTarget => s_EX_jumpTarget,
+			o_RtID		=> s_EX_Rt,
+			o_RdID		=> s_EX_Rd,
+			o_ALUOPID	=> s_EX_aluCon,
+			o_ControlID	=> s_EX_conBus);  
 
------------------------------------------------------------------------------------------------------------------------------------------
+-- EX FETCH MODULES -----------------------------------------------------------------------------------------------------
+
+branchAdder: adder_N generic map(N=>32) --add the branch addr to the current addr after increament
+    port map(
+        iA => s_EX_PCou,
+        iB => s_EX_exten(29 downto 0) & "00",
+        iC => '0',
+        oC => open, --at the moment do not care about addr overflow although it may be good in the future
+        oZ => s_EX_branchOut,
+        oOvf => open);
+
+s_EX_jumpTargetFinal(31 downto 28) <= s_EX_PCou(31 downto 28);
+s_EX_jumpTargetFinal(27 downto 2) <= s_EX_jumpTarget;
+s_EX_jumpTargetFinal(1 downto 0) <= "00"; --builds final jump addr
+
+
+
+jumpvsBranchMux: mux2t1_N generic map(N=>32)--select either the branch mux output or the jump addr to be written to the PC
+    port map(
+        i_S => s_EX_conBus(8),
+        i_D0 => s_EX_branchOut,
+        i_D1 => s_EX_jumpTargetFinal,
+        o_O => s_EX_jMuxtoJrMux);
+    
+regJMux: mux2t1_N generic map(N=>32) -- setlect either output of previous mux or rs to jump
+    port map(
+        i_S => s_EX_conBus(9),
+        i_D0 => s_EX_jMuxtoJrMux,
+        i_D1 =>s_A,
+        o_O => s_EX_finalTarget);
+
+s_EX_takeControl <= s_EX_conBus(8) or s_EX_conBus(9) or (s_EX_conBus(3) and (s_EX_conBus(7) xor s_zero));
+--decide if the computed branch should be taken or not
+
+--EX DATAPATH MODULES---------------------------------------------------------------------------------------------------------------------------------------
 MuxRD : mux2t1_N		
 		generic MAP (N=>5)
-		port MAP(i_S	=> s_ConID(1),	--RegDst
-     		     i_D0	=> s_Rt,
-      		     i_D1	=> s_Rd,
-      		     o_O	=> s_RegWrDstAddr); --goes to REX
+		port MAP(i_S	=> s_EX_conBus(1),	--RegDst
+     		     i_D0	=> s_EX_Rt,
+      		     i_D1	=> s_EX_Rd,
+      		     o_O	=> s_EX_RegWrDstAddr); --goes to REX
 
 MXLui : mux2t1_N
 		generic MAP(N=>5)
-		port MAP(i_S	=> s_ConBus(6),
-     		     i_D0	=> s_extenID(10 downto 6),
+		port MAP(i_S	=> s_EX_ConBus(6),
+     		     i_D0	=> s_EX_exten(10 downto 6),
       		     i_D1	=> "10000",
       		     o_O	=> s_shamt);
 
 AC : ALUControl									
-		port MAP(i_aluControl	=> s_aluConID,-- This is OP		     
-			 i_function	=> s_extenID(5 downto 0), -- This SHOULD be Function code?!?
+		port MAP(i_aluControl	=> s_EX_aluCon,-- This is OP		     
+			 i_function	=> s_EX_exten(5 downto 0), -- This SHOULD be Function code?!?
 			 o_aluBus	=> s_aluop);
 
-ALM : mux2t1_N port map (i_S	=> s_ConID(0), --AluSrc
-     			  	i_D0	=> s_BID,	
-      			  	i_D1	=> s_extenID,
+ALM : mux2t1_N port map (i_S	=> s_EX_conBus(0), --AluSrc
+     			  	i_D0	=> s_EX_B,	
+      			  	i_D1	=> s_EX_exten,
       			  	o_O	=> s_ALM);
 
+FMUXA: mux4t1 port map (i_S  => s_EX_ForwardA,
+						i_D0 => s_EX_A,
+						i_D1 => s_RegWrData,
+						i_D2 => s_MEM_ALUOut,
+						i_D3 => x"00000000",
+						o_O  => s_EX_stanfordALUInputA);
+
+FMUXB: mux4t1 port map (i_S  => s_EX_ForwardB,
+						i_D0 => s_ALM,
+						i_D1 => s_RegWrData,
+						i_D2 => s_MEM_ALUOut,
+						i_D3 => x"00000000",
+						o_O  => s_EX_stanfordALUInputB);
+
+
 ALU1: ALU
-		port MAP(i_A	=> s_AID,		
-        		 i_B	=> s_ALM,
+		port MAP(i_A	=> s_EX_STanfoRDaLUinPuTa,		
+        		 i_B	=> s_EX_sTANFordaluINpuTB,
          		 i_S	=> s_aluop,
-			 i_shamt=> s_shamt,
+				 i_shamt=> s_shamt,
        			 o_Out	=> s_aluOut,
-       			 o_Zero => s_Zero, -- s_ConEX(4)
+       			 o_Zero => s_Zero,
        			 o_OVfl => s_tempOVF);
 
-s_DoBranch <= ((s_ConID(7) xor s_Zero) and s_ConID(3));
 oALUOut<= s_aluOut;
-s_Ovfl <= s_tempOVF and (not s_ConID(3));
+s_Ovfl <= s_tempOVF and (not s_EX_conBus(3));
 
-
---need to shift left then add s_PcOutID and (s_extenID SHIFT BY TWO FIRST) the output of ADD Should be s_PCOutID which goes into reg EX
-
-	s_ConEX(0) <= s_ConID(2);
-	s_ConEX(1) <= s_ConID(3);
-	s_ConEX(2) <= s_ConID(4);
-	s_ConEX(3) <= s_ConID(5);
-	s_ConEX(4) <= s_Zero;
+FU: forwardingUnit
+		port MAP(i_ID_regRs  => s_ID_inst(25 downto 21),
+				 i_ID_regRt  => s_ID_inst(20 downto 16),
+				 i_EX_regRd  => s_MEM_WrReg,
+				 i_MEM_regRd => s_WB_WrRegTemp,
+				 i_EX_regWr  => s_MEM_Contemp(5),
+				 i_MEM_regWr => s_WB_Con(5),
+				 o_ForwardA  => s_EX_ForwardA,
+				 o_ForwardB  => s_EX_ForwardB);
+	
  
 REX: Reg_EX
 	port MAP(i_CLK			=> iCLK,
 	         i_RST			=> iRST,
 	         i_WE			=> '1',
-		 i_BranchTargetEX	=> s_PCOutID,
+		 i_PCpassEX	=> s_EX_PCou,
 	         i_AluOutEX		=> s_AluOut,
-		 i_ReadData2EX		=> s_BID,
-		 i_WriteRegEX		=> s_RegWrDstAddr,
-		 i_ControlBusEX		=> s_ConEX,
-		 o_BranchTargetEX	=> s_BrchTarEX,
-	         o_AluOutEX		=> s_AluOutEX,
-		 o_ReadData2EX		=> s_BEX,
-		 o_WriteRegEX		=> s_WrRegEX,
-		 o_ControlBusEX		=> s_ContempMEM);
+		 i_ReadData2EX		=> s_EX_B,
+		 i_WriteRegEX		=> s_EX_RegWrDstAddr,
+		 i_ControlBusEX		=> s_EX_conBus,
+		 o_PCpassEX	=> s_MEM_PCpass,
+	         o_AluOutEX		=> s_MEM_ALUOut,
+		 o_ReadData2EX		=> s_MEM_B,
+		 o_WriteRegEX		=> s_MEM_WrReg,
+		 o_ControlBusEX		=> s_MEM_Contemp);
 
- s_PCsrc <= s_ContempMEM(4) AND s_ContempMEM(1);
---control signal update
-	s_ConMEM(0) <= s_ContempMEM(3);
-	s_ConMEM(1) <= s_ContempMEM(2);
+-----------MEM-----------------------------------------------------------
 
-s_DMemAddr <= s_ALUOutEX;
-s_DMemData <= s_BEX;
---DMEM
+	s_DMemWr <= s_MEM_Contemp(2);
+
+ DMem: mem
+ generic map(ADDR_WIDTH => ADDR_WIDTH,
+			 DATA_WIDTH => N)
+ port map(clk  => iCLK,
+		  addr => s_DMemAddr(11 downto 2),
+		  data => s_DMemData,
+		  we   => s_DMemWr,
+		  q    => s_DMemOut);
+
+s_DMemAddr <= s_MEM_ALUOut;
+s_DMemData <= s_MEM_B;
+
+PCMUXMEM: mux2t1_N
+		port MAP(i_S	=> s_MEM_Contemp(10),	
+					i_D0	=> s_MEM_ALUOut,		
+					i_D1	=> s_MEM_PCpass,
+					o_O	=> s_MEM_PCmux);
 
 RMEM: Reg_MEM
 	port MAP(i_CLK	=> iCLK,
         i_RST		=> iRST,
         i_WE		=> '1',
 	i_ReadDataMEM	=> s_DMemOut,
-        i_AluOutMEM	=> s_AluOutEX,
-	i_WriteRegMEM	=> s_WrRegEX,
-	i_ControlBusMEM	=> s_ConMEM,
-	o_ReadDataMEM	=> s_ReadDataMEM,
-        o_AluOutMEM	=> s_ALUOutMEM,
-	o_WriteRegMEM	=> s_WrRegTempMEM,
-	o_ControlBusMEM	=> s_ConWB); 
+        i_WBAlt	=> s_MEM_PCmux,
+	i_WriteRegMEM	=> s_MEM_WrReg,
+	i_ControlBusMEM	=> s_MEM_Contemp,
+	o_ReadDataMEM	=> s_WB_ReadData,
+	o_WBAlt	=> s_WB_ALUOutMEM,
+	o_WriteRegMEM	=> s_WB_WrRegTemp,
+	o_ControlBusMEM	=> s_WB_Con); 
 
-muM: mux2t1_N port map (        i_S          => s_ConWB(1),--Mem2Reg
-     			  	i_D0         => s_ALUOutMEM,
-      			  	i_D1         => s_ReadDataMEM,
-      			  	o_O          => s_WrDataTempWB);	--goes to WrData
+----------- WB -------------------------------------------------------------
+
+	MUXJAL: mux2t1_N
+	generic MAP (N=>5)
+	  port MAP(i_S	=> s_WB_Con(10),	
+				i_D0	=> s_WB_WrRegTemp,		
+				 i_D1	=> "11111",
+				 o_O	=> s_RegWrAddr);
+
+			   
+	
+
+muM: mux2t1_N port map (i_S          => s_WB_Con(4),--Mem2Reg
+     			  	i_D0         => s_WB_ALUOutMEM,
+      			  	i_D1         => s_WB_ReadData,
+      			  	o_O          => s_RegWrData);	--goes to WrData
+
+		--				s_RegWr <= s_WB_CON(5);
+
+	s_Halt <= s_WB_Con(11);
 
 
  end structure;
