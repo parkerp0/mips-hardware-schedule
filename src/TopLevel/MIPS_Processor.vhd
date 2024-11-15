@@ -251,9 +251,11 @@ component forwardingUnit
 		  i_EX_regRt    : in std_logic_vector(4 downto 0);
 		  i_EX_memRead  : in std_logic;
 		  i_EX_takeControl: in std_logic;
+--		  i_clk         : in std_logic;
 		  o_PCWrite     : out std_logic;
 		  o_IFWrite     : out std_logic;
-		  o_EXWrite       :  out std_logic;
+		  o_stall 		: out std_logic;
+--		  o_EXWrite       :  out std_logic;
 		  o_flush       : out std_logic); 
 end component;
 
@@ -284,6 +286,7 @@ component mux4t1
   signal s_EX_aluOut	: std_logic_VECTOR(N-1 downto 0);
   signal s_JAL : std_logic;
   signal s_EX_tempOVF: std_logic;
+  signal s_stall : std_logic;
   signal s_flush: std_logic;
   
 --cHazard Avoidence signals
@@ -302,6 +305,7 @@ component mux4t1
  signal s_ID_PCpassthrough : std_logic_vector(31 downto 0);
  signal s_ID_ConBus	: std_logic_VECTOR(11 downto 0);
  signal s_ID_inst	: std_logic_VECTOR(N-1 downto 0);
+ signal s_ID_realConBus : std_logic_vector(11 downto 0);
 
  --EX signals
  signal s_EX_flush : std_logic;
@@ -394,6 +398,7 @@ begin
 --cHazard avoidence------------------------------------------------------------------------------------------------
 
 	s_IF_flush <= iRST or s_flush;
+
 --IF/ID
 	RIF: Reg_IF
 		port MAP(i_CLK	=> iCLK,
@@ -407,14 +412,16 @@ begin
 --------------------ID MODULES---------------------------------------------------------------------------------------------------------------
 
 HDU: hazardDetectionUnit
-		port MAP(i_ID_regRs   => s_ID_inst(25 downto 21),
-				 i_ID_regRt   => s_ID_inst(20 downto 16),
-				 i_EX_regRt   => s_EX_Rt,
-				 i_EX_memRead => s_EX_conBus(4),
+		port MAP(i_ID_regRs   => s_EX_Rs,
+				 i_ID_regRt   => s_EX_Rt,
+				 i_EX_regRt   => s_MEM_WrReg,
+				 i_EX_memRead => s_MEM_Contemp(4),
 				 i_EX_takeControl => s_EX_takeControl,
+--				 i_clk        => iCLK,
 				 o_PCWrite    => s_IF_PCWrite,
 				 o_IFWrite    => s_IF_Write,
-				 o_EXWrite      => s_EX_write,
+				 o_stall	  => s_stall,
+--				 o_EXWrite      => s_EX_write,
 				 o_flush	  => s_flush);
 				
 
@@ -470,7 +477,14 @@ RF : regfile
 		         o_2Out  => s_ID_B);
 
 
-				 --s_EX_flush <= iRST or not(s_EX_write);
+				 s_EX_flush <= iRST or not(s_EX_write);
+			
+CMUX: mux2t1_N
+		generic MAP (N=>12)
+		port MAP(i_S	=> s_stall,
+				 i_D0	=> "000000000000",
+				 i_D1	=> s_ID_ConBus,
+				 o_O	=> s_ID_realConBus);  
 	
 	RID: Reg_ID
 		port MAP(i_CLK		=> iCLK,
@@ -485,7 +499,7 @@ RF : regfile
 			i_RdID 		=> s_ID_inst(15 downto 11),
 			i_regJumpTarget => s_ID_inst(25 downto 0),
 			i_ALUOPID	=> s_ID_aluCon,
-			i_ControlID	=> s_ID_ConBus,
+			i_ControlID	=> s_ID_realConBus,
  		    o_PCNextID	=> s_EX_PCout,--? goes to add but where
  		    o_ReadData1ID	=> s_EX_A,
 			o_ReadData2ID	=> s_EX_B,
