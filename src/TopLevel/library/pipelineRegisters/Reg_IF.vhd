@@ -39,18 +39,23 @@ architecture structural of Reg_IF is
 	    o_Q                 : out std_logic);
   end component; 
 
-signal s_RST : std_logic;
+  component mux2t1_N
+    generic(N : integer := 32); 
+    port(i_S          : in std_logic;
+       i_D0         : in std_logic_vector(N-1 downto 0);
+       i_D1         : in std_logic_vector(N-1 downto 0);
+       o_O          : out std_logic_vector(N-1 downto 0));
+   end component;
 
+    signal flushPipe: std_logic_vector(N-1 downto N/2);
 begin
 
-  -- process(i_flush, i_RST)
-  -- begin
-  --   if (i_flush = '0') then
-  --     s_RST  <= i_RST;
-  --   else 
-  --     s_RST  <= '1';
-  --   end if;
-  -- end process;
+  flushMux: mux2t1_N generic map(N => 32)
+  port map(
+    i_S => i_flush,
+    i_D0 => i_Inst,
+    i_D1 => x"00000000",
+    o_O => flushPipe);
   
   RegGenPCNext: for i in 0 to N/2-1 generate
     RegPCNext: dffg port map(
@@ -66,7 +71,7 @@ begin
       i_CLK      => i_CLK,     
       i_RST      => i_RST,  
       i_WE       => i_WE,  
-	    i_D	       => i_Inst(i),
+	    i_D	       => flushPipe(i),
       o_Q        => o_Inst(i)); 
   end generate RegGenInst; 
 

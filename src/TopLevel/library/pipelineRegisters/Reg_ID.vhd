@@ -64,8 +64,25 @@ architecture structural of Reg_ID is
 	 o_Q                 : out std_logic);
   end component; 
 
+  component mux2t1_N
+    generic(N : integer := 32); 
+    port(i_S          : in std_logic;
+       i_D0         : in std_logic_vector(N-1 downto 0);
+       i_D1         : in std_logic_vector(N-1 downto 0);
+       o_O          : out std_logic_vector(N-1 downto 0));
+   end component;
+
+   signal flushPipe : std_logic_vector(153 downto 142);
+
 begin
   ----------------------------------------------------------------------------------------------------------------------------
+  flushMux: mux2t1_N generic map(N => 12)
+  port map(
+    i_S => i_flush,
+    i_D0 => i_ControlID,
+    i_D1 => "000000000000",
+    o_O => flushPipe);
+  
   RegGenPCNextID: for i in 0 to 31 generate
     RegPCNextID: dffg port map(
               i_CLK      => i_CLK,     
@@ -154,7 +171,7 @@ end generate RegGenRsID;
               i_CLK      => i_CLK,     
               i_RST      => i_RST,  
               i_WE       => i_WE,  
-	      i_D	 => i_ControlID(i),
+	      i_D	 => flushPipe(i),
               o_Q        => o_ControlID(i)); 
   end generate RegGenControlID;
 

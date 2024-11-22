@@ -68,7 +68,7 @@ architecture structure of MIPS_Processor is
          oD : out std_logic_vector(N-1 downto 0));
     end component;
 
-	component adder_N is
+	component treeAdder_32 is
 		generic(N :integer := 32);
 		port(
 			iA : in std_logic_vector(N-1 downto 0);
@@ -254,13 +254,9 @@ component forwardingUnit
 		  i_ID_regRt    : in std_logic_vector(4 downto 0);
 		  i_EX_regRt    : in std_logic_vector(4 downto 0);
 		  i_EX_memRead  : in std_logic;
---		  i_EX_takeControl: in std_logic;
---		  i_clk         : in std_logic;
 		  o_PCWrite     : out std_logic;
 		  o_IFWrite     : out std_logic;
 		  o_stall 		: out std_logic);
---		  o_EXWrite       :  out std_logic;
---		  o_flush       : out std_logic); 
 end component;
 
 component mux4t1 
@@ -303,14 +299,12 @@ component mux4t1
  signal s_IF_incOut : std_logic_vector(31 downto 0);
  signal s_IF_PCWrite : std_logic;
  signal s_IF_Write : std_logic;
- signal s_IF_realInst: std_logic_vector(31 downto 0);
  constant offset : std_logic_vector := x"00000004"; -- constant add offset for inc adder
 
  --ID signals 
  signal s_ID_PCpassthrough : std_logic_vector(31 downto 0);
  signal s_ID_ConBus	: std_logic_VECTOR(11 downto 0);
  signal s_ID_inst	: std_logic_VECTOR(N-1 downto 0);
- signal s_ID_realConBus : std_logic_vector(11 downto 0);
 
  --EX signals
  signal s_EX_inst  : std_logic_vector(N-1 downto 0);
@@ -382,7 +376,7 @@ begin
         iRst => iRst,
         oD => s_NextInstAddr);
 
-	incAdder: adder_N generic map(N=>32) --adder that offsets for word align
+	incAdder: treeAdder_32 generic map(N=>32) --adder that offsets for word align
 	port map (
 		iA =>s_NextInstAddr,
 		iB => offset,
@@ -408,20 +402,13 @@ begin
 
 --IF/ID
 
-	RMUX: mux2t1_N
-		generic map (N=>32)
-	port map (i_S	=> s_EX_takecontrol,
-			  i_D0	=> s_Inst,
-			  i_D1  => x"00000000",
-			  o_O	=> s_IF_realInst);
-
 	RIF: Reg_IF
 		port MAP(i_CLK	=> iCLK,
        			 i_RST	=> IRST,
        			 i_WE	=> s_IF_Write,--WB Reg write might need to be used in the future ONLY AS SIGNAL 
        			 i_PCNext => s_IF_incOut,--PC +4 form Fetch????
-       			 i_Inst	=> s_IF_realInst,
-				 i_flush => s_flush,
+       			 i_Inst	=> s_Inst,
+				 i_flush => s_EX_takecontrol,
        			 o_PCNext => s_ID_PCpassthrough,	 -- THIS IS THE line out of PC+4 and should og right into RID
        			 o_Inst	=> s_ID_inst); --ALL of ID stage uses this
 
@@ -432,13 +419,9 @@ HDU: hazardDetectionUnit
 				 i_ID_regRt   => s_ID_inst(20 downto 16),
 				 i_EX_regRt   => s_EX_Rt,
 				 i_EX_memRead => s_EX_conBus(4),
---				 i_EX_takeControl => s_EX_takeControl,
---				 i_clk        => iCLK,
 				 o_PCWrite    => s_IF_PCWrite,
 				 o_IFWrite    => s_IF_Write,
 				 o_stall	  => s_stall);
---				 o_EXWrite      => s_EX_write,
---				 o_flush	  => s_flush);
 				
 
 CU : controlUnit
@@ -491,19 +474,8 @@ RF : regfile
         		 i_D     => s_RegWrData, 
       		     o_1Out  => s_ID_A,
 		         o_2Out  => s_ID_B);
-
-
-				 s_EX_flush <= iRST or not(s_EX_write);
 			
 			s_STOP <= s_stall or s_flush;
-CMUX: mux2t1_N
-		generic MAP (N=>12)
-		port MAP(i_S	=> s_STOP,
-				 i_D0	=> s_ID_ConBus,
-				 i_D1	=> "000000000000",
-				 o_O	=> s_ID_realConBus);  
-	
-
 
 	RID: Reg_ID
 		port MAP(i_CLK		=> iCLK,
@@ -514,13 +486,13 @@ CMUX: mux2t1_N
 			i_ReadData2ID	=> s_ID_B,
 			i_SignExtendID	=> s_ID_exten,
 			i_ID_inst	=> s_ID_inst,
-			i_flush		=> s_flush,
+			i_flush		=> s_STOP,
 			i_RsID      => s_ID_inst(25 downto 21),
 			i_RtID		=> s_ID_inst(20 downto 16),
 			i_RdID 		=> s_ID_inst(15 downto 11),
 			i_regJumpTarget => s_ID_inst(25 downto 0),
 			i_ALUOPID	=> s_ID_aluCon,
-			i_ControlID	=> s_ID_realConBus,
+			i_ControlID	=> s_ID_ConBus,
  		    o_PCNextID	=> s_EX_PCout,--? goes to add but where
  		    o_ReadData1ID	=> s_EX_A,
 			o_ReadData2ID	=> s_EX_B,
@@ -535,7 +507,7 @@ CMUX: mux2t1_N
 
 -- EX FETCH MODULES -----------------------------------------------------------------------------------------------------
 
-branchAdder: adder_N generic map(N=>32) --add the branch addr to the current addr after increament
+branchAdder: treeAdder_32 generic map(N=>32) --add the branch addr to the current addr after increament
     port map(
         iA => s_EX_PCout,
         iB => s_EX_exten(29 downto 0) & "00",
